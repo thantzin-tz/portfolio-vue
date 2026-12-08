@@ -7,9 +7,11 @@ const isVisible = ref(false);
 const handleScroll = () => {
   const scrollY = window.scrollY;
   const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const scrollPercentage = (scrollY / totalHeight) * 100;
-  
-  isVisible.value = scrollPercentage > 30;
+  if (totalHeight <= 0) {
+    isVisible.value = false;
+    return;
+  }
+  isVisible.value = (scrollY / totalHeight) * 100 > 25;
 };
 
 const scrollToTop = () => {
@@ -17,7 +19,7 @@ const scrollToTop = () => {
 };
 
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll);
+  window.addEventListener('scroll', handleScroll, { passive: true });
 });
 
 onUnmounted(() => {
@@ -27,19 +29,20 @@ onUnmounted(() => {
 
 <template>
   <Transition
-    enter-active-class="transition duration-500 ease-out"
-    enter-from-class="opacity-0 translate-y-10 scale-90"
+    enter-active-class="transition duration-250 ease-out"
+    enter-from-class="opacity-0 translate-y-4 scale-90"
     enter-to-class="opacity-100 translate-y-0 scale-100"
-    leave-active-class="transition duration-300 ease-in"
+    leave-active-class="transition duration-150 ease-in"
     leave-from-class="opacity-100 translate-y-0 scale-100"
-    leave-to-class="opacity-0 translate-y-10 scale-90"
+    leave-to-class="opacity-0 translate-y-4 scale-90"
   >
-    <button 
+    <button
       v-if="isVisible"
       @click="scrollToTop"
-      class="fixed bottom-32 right-8 z-[60] w-14 h-14 glass-button rounded-full flex items-center justify-center text-primary shadow-2xl shadow-purple-500/20 hover:scale-110 hover-glow active:scale-95 transition-all"
+      class="fixed bottom-20 right-6 z-[60] w-10 h-10 liquid-pill rounded-xl flex items-center justify-center text-secondary hover:text-primary cursor-pointer"
+      aria-label="Back to top"
     >
-      <ArrowUp :size="24" />
+      <ArrowUp :size="18" />
     </button>
   </Transition>
 </template>

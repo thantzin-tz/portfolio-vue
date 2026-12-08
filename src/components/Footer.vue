@@ -6,46 +6,66 @@ const { t } = inject('i18n') as any;
 </script>
 
 <template>
-  <footer class="py-12 glass-footer relative z-10">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-        <!-- Logo & Copyright -->
-        <div class="flex flex-col items-center md:items-start gap-4">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
-              <span class="text-white font-bold text-sm">TZL</span>
-            </div>
-            <span class="text-lg font-display font-bold tracking-tight text-primary">THANT ZIN LIN</span>
-          </div>
-          <p class="text-secondary text-sm">
+  <footer class="py-6 relative z-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="liquid-nav rounded-2xl px-3.5 sm:px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Brand & Rights -->
+        <div class="flex items-center gap-2.5">
+          <a href="#home" class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center font-display font-bold text-xs tracking-wider transition-transform duration-200 hover:scale-105">
+            TZL
+          </a>
+          <p class="text-xs text-muted">
             {{ t('footer.rights') }}
           </p>
         </div>
 
-        <!-- Social Links -->
-        <div class="flex items-center gap-4">
-          <a href="https://github.com/thantzin-tz" class="w-10 h-10 glass-button flex items-center justify-center text-secondary hover-glow transition-all">
-            <Github :size="20" />
+        <!-- Center Pill Links (Matching Menu Bar) -->
+        <div class="flex items-center gap-1 bg-slate-900/[0.03] dark:bg-white/[0.03] p-1 rounded-xl border border-slate-900/[0.05] dark:border-white/[0.06]">
+          <a href="#about" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.about') }}</a>
+          <a href="#projects" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.projects') }}</a>
+          <a href="#skills" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.skills') }}</a>
+          <a href="#contact" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.contact') }}</a>
+        </div>
+
+        <!-- Social Icons (Matching Menu Bar Controls) -->
+        <div class="flex items-center gap-1">
+          <a
+            href="https://github.com/thantzin-tz"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06] transition-colors"
+            aria-label="GitHub"
+          >
+            <Github :size="15" />
           </a>
-          <a href="https://www.linkedin.com/in/thant-zin-lin/" class="w-10 h-10 glass-button flex items-center justify-center text-secondary hover-glow transition-all">
-            <Linkedin :size="20" />
+          <a
+            href="https://www.linkedin.com/in/thant-zin-lin/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06] transition-colors"
+            aria-label="LinkedIn"
+          >
+            <Linkedin :size="15" />
           </a>
-          <a href="https://x.com/Thant_Zin_TZ?s=07" class="w-10 h-10 glass-button flex items-center justify-center text-secondary hover-glow transition-all">
-            <Twitter :size="20" />
+          <a
+            href="https://x.com/Thant_Zin_TZ?s=07"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06] transition-colors"
+            aria-label="X"
+          >
+            <Twitter :size="15" />
           </a>
-          <a href="https://www.instagram.com/thantzinlin_tzl" class="w-10 h-10 glass-button flex items-center justify-center text-secondary hover-glow transition-all">
-            <Instagram :size="20" />
+          <a
+            href="https://www.instagram.com/thantzinlin_tzl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06] transition-colors"
+            aria-label="Instagram"
+          >
+            <Instagram :size="15" />
           </a>
         </div>
-      </div>
-      
-      <!-- Bottom Bar -->
-      <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-center gap-6 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
-        <a href="#" class="hover-glow transition-colors">{{ t('footer.privacy') }}</a>
-        <div class="hidden md:block w-1 h-1 rounded-full bg-white/10"></div>
-        <a href="#" class="hover-glow transition-colors">{{ t('footer.terms') }}</a>
-        <div class="hidden md:block w-1 h-1 rounded-full bg-white/10"></div>
-        <a href="#" class="hover-glow transition-colors">{{ t('footer.cookies') }}</a>
       </div>
     </div>
   </footer>

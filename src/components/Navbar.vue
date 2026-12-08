@@ -1,31 +1,46 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, inject } from 'vue';
-import { Menu, X, Github, Linkedin, Twitter, Sun, Moon, Globe } from 'lucide-vue-next';
+import { Menu, X, Github, Linkedin, Sun, Moon, Globe, Search } from 'lucide-vue-next';
+import { useCommandPalette } from '../composables/useCommandPalette';
 
 const { isDark, toggleTheme } = inject('theme') as any;
 const { lang, t, toggleLanguage } = inject('i18n') as any;
+const { openPalette } = useCommandPalette();
 
-const isScrolled = ref(false);
+const activeSection = ref('home');
 const isMobileMenuOpen = ref(false);
 
 const navLinks = [
-  { name: 'nav.home', href: '#home' },
-  { name: 'nav.about', href: '#about' },
-  { name: 'nav.projects', href: '#projects' },
-  { name: 'nav.skills', href: '#skills' },
-  { name: 'nav.contact', href: '#contact' },
+  { id: 'home', name: 'nav.home', href: '#home' },
+  { id: 'about', name: 'nav.about', href: '#about' },
+  { id: 'projects', name: 'nav.projects', href: '#projects' },
+  { id: 'skills', name: 'nav.skills', href: '#skills' },
+  { id: 'contact', name: 'nav.contact', href: '#contact' },
 ];
 
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 20;
-};
+let observer: IntersectionObserver | null = null;
 
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll);
+  const sections = navLinks
+    .map((l) => document.getElementById(l.id))
+    .filter(Boolean) as HTMLElement[];
+
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          activeSection.value = entry.target.id;
+        }
+      }
+    },
+    { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 }
+  );
+
+  sections.forEach((sec) => observer?.observe(sec));
 });
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll);
+  observer?.disconnect();
 });
 
 const toggleMobileMenu = () => {
@@ -38,108 +53,172 @@ const closeMobileMenu = () => {
 </script>
 
 <template>
-  <nav 
-    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4 glass-navbar"
-    :class="[isScrolled ? 'py-3 shadow-lg shadow-black/20' : 'bg-white/30 dark:bg-black/30']"
-  >
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#home" class="group flex items-center gap-2">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/20 group-hover:scale-110 transition-transform duration-300">
-          <span class="text-white font-bold text-xl">TZL</span>
+  <header class="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
+    <nav class="max-w-6xl mx-auto pointer-events-auto liquid-nav rounded-2xl px-3.5 sm:px-4 h-13 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#home" class="group flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center font-display font-bold text-xs tracking-wider transition-transform duration-200 group-hover:scale-105">
+          TZL
         </div>
+        <span class="hidden sm:inline font-display font-semibold text-sm tracking-tight text-primary">
+          Thant Zin Lin
+        </span>
       </a>
 
-      <!-- Desktop Nav -->
-      <div class="hidden md:flex items-center gap-8">
-        <div class="flex items-center gap-6">
-          <a 
-            v-for="link in navLinks" 
-            :key="link.name" 
-            :href="link.href"
-            class="text-sm font-medium text-secondary hover-glow transition-all relative group"
-          >
-            {{ t(link.name) }}
-            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-500 transition-all duration-300 group-hover:w-full"></span>
-          </a>
-        </div>
-        
-        <div class="h-6 w-px bg-white/10 mx-2"></div>
-
-        <div class="flex items-center gap-2">
-          <!-- Language Toggle -->
-          <button 
-            @click="toggleLanguage"
-            class="p-2 text-secondary hover-glow hover:bg-white/5 rounded-xl transition-all flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider"
-          >
-            <Globe :size="18" />
-            {{ lang === 'en' ? 'EN' : 'JP' }}
-          </button>
-
-          <!-- Theme Toggle -->
-          <button 
-            @click="toggleTheme"
-            class="p-2 text-secondary hover-glow hover:bg-white/5 rounded-xl transition-all"
-          >
-            <Sun v-if="isDark" :size="18" />
-            <Moon v-else :size="18" />
-          </button>
-
-          <div class="h-6 w-px bg-white/10 mx-2"></div>
-
-          <a href="https://github.com/thantzin-tz" class="p-2 text-secondary hover-glow hover:bg-white/5 rounded-xl transition-all"><Github :size="18" /></a>
-          <a href="https://www.linkedin.com/in/thant-zin-lin/" class="p-2 text-secondary hover-glow hover:bg-white/5 rounded-xl transition-all"><Linkedin :size="18" /></a>
-        </div>
+      <!-- Desktop Navigation Pills -->
+      <div class="hidden md:flex items-center gap-1 bg-slate-900/[0.03] dark:bg-white/[0.03] p-1 rounded-xl border border-slate-900/[0.05] dark:border-white/[0.06]">
+        <a
+          v-for="link in navLinks"
+          :key="link.name"
+          :href="link.href"
+          class="px-3 py-1 rounded-lg text-[13px] font-medium transition-all"
+          :class="
+            activeSection === link.id
+              ? 'bg-white/45 dark:bg-white/10 text-primary shadow-xs backdrop-blur-sm'
+              : 'text-secondary hover:text-primary'
+          "
+        >
+          {{ t(link.name) }}
+        </a>
       </div>
 
-      <!-- Mobile Toggle -->
-      <div class="flex items-center gap-2 md:hidden">
-        <button @click="toggleTheme" class="p-2 text-secondary hover-glow"><Sun v-if="isDark" :size="20" /><Moon v-else :size="20" /></button>
-        <button 
-          @click="toggleMobileMenu"
-          class="p-2 text-secondary hover-glow transition-all"
+      <!-- Desktop Right Controls -->
+      <div class="hidden md:flex items-center gap-1.5">
+        <button
+          @click="openPalette"
+          class="px-2.5 py-1.5 rounded-xl bg-slate-900/[0.04] dark:bg-white/[0.05] hover:bg-slate-900/[0.08] dark:hover:bg-white/[0.1] border border-slate-900/[0.06] dark:border-white/[0.08] text-secondary hover:text-primary transition-colors flex items-center gap-2 text-xs cursor-pointer"
+          title="Command Palette (⌘K)"
         >
-          <Menu v-if="!isMobileMenuOpen" :size="24" />
-          <X v-else :size="24" />
+          <Search :size="13" />
+          <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/40 dark:bg-white/10 text-muted">⌘K</span>
+        </button>
+
+        <button
+          @click="toggleLanguage"
+          class="px-2.5 py-1.5 rounded-xl text-secondary hover:text-primary hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06] transition-colors flex items-center gap-1.5 text-xs font-mono font-medium cursor-pointer"
+          title="Switch Language"
+        >
+          <Globe :size="14" />
+          {{ lang === 'en' ? 'EN' : 'JP' }}
+        </button>
+
+        <button
+          @click="toggleTheme"
+          class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+          :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+        >
+          <Sun v-if="isDark" :size="15" />
+          <Moon v-else :size="15" />
+        </button>
+
+        <a
+          href="https://github.com/thantzin-tz"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06] transition-colors"
+          aria-label="GitHub"
+        >
+          <Github :size="15" />
+        </a>
+        <a
+          href="https://www.linkedin.com/in/thant-zin-lin/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06] transition-colors"
+          aria-label="LinkedIn"
+        >
+          <Linkedin :size="15" />
+        </a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-1 md:hidden">
+        <button
+          @click="openPalette"
+          class="p-2 rounded-xl text-secondary hover:text-primary cursor-pointer"
+          aria-label="Quick Menu"
+        >
+          <Search :size="17" />
+        </button>
+        <button
+          @click="toggleLanguage"
+          class="px-2 py-1.5 rounded-xl text-xs font-mono font-medium text-secondary hover:text-primary cursor-pointer"
+        >
+          {{ lang === 'en' ? 'EN' : 'JP' }}
+        </button>
+        <button
+          @click="toggleTheme"
+          class="p-2 rounded-xl text-secondary hover:text-primary cursor-pointer"
+          aria-label="Toggle Theme"
+        >
+          <Sun v-if="isDark" :size="17" />
+          <Moon v-else :size="17" />
+        </button>
+        <button
+          @click="toggleMobileMenu"
+          class="p-2 rounded-xl text-secondary hover:text-primary cursor-pointer"
+          aria-label="Toggle Menu"
+        >
+          <Menu v-if="!isMobileMenuOpen" :size="19" />
+          <X v-else :size="19" />
         </button>
       </div>
-    </div>
+    </nav>
 
     <!-- Mobile Menu -->
     <Transition
-      enter-active-class="transition duration-300 ease-out"
-      enter-from-class="opacity-0 -translate-y-4"
-      enter-to-class="opacity-100 translate-y-0"
-      leave-active-class="transition duration-200 ease-in"
-      leave-from-class="opacity-100 translate-y-0"
-      leave-to-class="opacity-0 -translate-y-4"
+      enter-active-class="transition duration-200 ease-out"
+      enter-from-class="opacity-0 -translate-y-2 scale-98"
+      enter-to-class="opacity-100 translate-y-0 scale-100"
+      leave-active-class="transition duration-150 ease-in"
+      leave-from-class="opacity-100 translate-y-0 scale-100"
+      leave-to-class="opacity-0 -translate-y-2 scale-98"
     >
-      <div 
+      <div
         v-if="isMobileMenuOpen"
-        class="absolute top-full left-0 right-0 mt-2 mx-6 glass-chat rounded-2xl overflow-hidden md:hidden"
+        class="max-w-6xl mx-auto mt-2 pointer-events-auto liquid-modal rounded-2xl overflow-hidden md:hidden"
       >
-        <div class="flex flex-col p-4">
-          <a 
-            v-for="link in navLinks" 
-            :key="link.name" 
+        <div class="flex flex-col p-3 gap-0.5">
+          <a
+            v-for="link in navLinks"
+            :key="link.name"
             :href="link.href"
             @click="closeMobileMenu"
-            class="px-4 py-3 text-secondary hover-glow hover:bg-white/5 rounded-xl transition-all"
+            class="px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors"
+            :class="
+              activeSection === link.id
+                ? 'bg-slate-900/10 dark:bg-white/10 text-primary'
+                : 'text-secondary hover:text-primary'
+            "
           >
             {{ t(link.name) }}
           </a>
-          <div class="h-px bg-white/10 my-2"></div>
-          <div class="flex items-center justify-between p-2">
-            <button @click="toggleLanguage" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-secondary hover-glow">
-              <Globe :size="18" /> {{ lang === 'en' ? 'English' : '日本語' }}
-            </button>
-            <div class="flex gap-4">
-              <a href="#" class="text-secondary hover-glow"><Github :size="20" /></a>
-              <a href="#" class="text-secondary hover-glow"><Linkedin :size="20" /></a>
+          <div class="h-px bg-slate-200/70 dark:bg-white/10 my-2"></div>
+          <div class="flex items-center justify-between px-3.5 py-1.5">
+            <span class="text-xs font-mono text-muted">Tokyo, Japan</span>
+            <div class="flex items-center gap-3">
+              <a
+                href="https://github.com/thantzin-tz"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-secondary hover:text-primary"
+                aria-label="GitHub"
+              >
+                <Github :size="18" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/thant-zin-lin/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-secondary hover:text-primary"
+                aria-label="LinkedIn"
+              >
+                <Linkedin :size="18" />
+              </a>
             </div>
           </div>
         </div>
       </div>
     </Transition>
-  </nav>
+  </header>
 </template>

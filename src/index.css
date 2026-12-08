@@ -1,238 +1,213 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
-    @apply scroll-smooth transition-colors duration-500;
-  }
-  
-  body {
-    @apply bg-white text-black dark:bg-black dark:text-white transition-colors duration-500;
+    @apply scroll-smooth antialiased;
+    font-family: var(--font-sans);
   }
 
-  /* Theme color tokens (light mode defaults). Toggle via .dark on <html> */
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
   :root {
-    --bg: 255 255 255;
-    --text-primary: 17 24 39; /* gray-900 */
-    --text-secondary: 75 85 99; /* gray-600 */
-    --text-muted: 148 163 184; /* gray-400 */
-    --glass-bg: 255 255 255 / 0.08; /* rgba fallback */
-    --glass-border: 255 255 255 / 0.08;
-    --accent: 168 85 247; /* purple */
-    --button-bg: 17 24 39; /* dark button */
-    --placeholder: 0 0 0 / 0.35;
+    --bg-page: #f3f4f6;
+    --bg-section-alt: rgba(255, 255, 255, 0.35);
+    --grid-line: rgba(15, 23, 42, 0.04);
+    --glass-fill: rgba(255, 255, 255, 0.68);
+    --glass-fill-hover: rgba(255, 255, 255, 0.88);
+    --glass-border-outer: rgba(15, 23, 42, 0.085);
+    --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+    --glass-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --glass-shadow-hover: 0 14px 34px -10px rgba(15, 23, 42, 0.13), 0 2px 6px rgba(15, 23, 42, 0.05);
+    --text-primary: #111318;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --spotlight-color: rgba(255, 255, 255, 0.72);
+    --placeholder: #9ca3af;
   }
 
   .dark {
-    --bg: 0 0 0;
-    --text-primary: 255 255 255; /* white */
-    --text-secondary: 235 235 235; /* near-white */
-    --text-muted: 255 255 255 / 0.55;
-    --glass-bg: 8 8 10 / 0.06;
-    --glass-border: 255 255 255 / 0.06;
-    --accent: 168 85 247;
-    --button-bg: 255 255 255; /* light button in dark mode */
-    --button-text: 17 24 39;
-    --placeholder: 255 255 255 / 0.55;
+    --bg-page: #0a0b0e;
+    --bg-section-alt: rgba(255, 255, 255, 0.015);
+    --grid-line: rgba(255, 255, 255, 0.035);
+    --glass-fill: rgba(22, 24, 30, 0.68);
+    --glass-fill-hover: rgba(30, 33, 41, 0.82);
+    --glass-border-outer: rgba(255, 255, 255, 0.085);
+    --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+    --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.35);
+    --glass-shadow-hover: 0 18px 42px -12px rgba(0, 0, 0, 0.78), 0 4px 12px rgba(0, 0, 0, 0.5);
+    --text-primary: #f4f5f7;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --spotlight-color: rgba(255, 255, 255, 0.07);
+    --placeholder: #6b7280;
   }
 
-  /* Make form controls inherit the current text color so they follow light/dark mode */
   input,
   textarea,
   select,
   button {
     color: inherit;
     caret-color: currentColor;
-    background-color: transparent;
   }
 
-  /* Placeholder colors that respond to theme tokens */
   input::placeholder,
   textarea::placeholder {
-    color: color-mix(in srgb, rgb(var(--placeholder)) 100%, transparent);
+    color: var(--placeholder);
   }
 
-  /* Ensure headings use primary text color and are visible in both modes */
   h1, h2, h3, h4, h5, h6 {
-    color: rgb(var(--text-primary));
+    font-family: var(--font-display);
+    color: var(--text-primary);
   }
 }
 
 @layer components {
-  .glass {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  /* Architectural Liquid Glass Surface (No Artificial Gradients) */
+  .liquid-glass {
+    position: relative;
+    background-color: var(--glass-fill);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid var(--glass-border-outer);
+    box-shadow: var(--glass-specular), var(--glass-shadow);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.25s ease,
+                border-color 0.25s ease,
+                background-color 0.25s ease;
   }
 
-  .glass-card {
-    background-color: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 1rem;
-    border: 1.5px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    transition: all .3s;
-  }
-
-  .glass-navbar {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    background-color: rgba(255, 255, 255, 0.2) !important;
-    border-bottom: 1.5px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    transition: all .3s;
-  }
-
-  .glass-chat {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    background-color: rgba(255, 255, 255, 0.2) !important;
-    border-radius: 1.25rem;
-    border: 1.5px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-
-  .glass-footer {
-    background-color: rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-top: 1.5px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-
-  .glass-button {
-    background-color: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border-radius: .75rem;
-    border: 1.5px solid rgba(255, 255, 255, 0.5);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    transition: all .25s;
-  }
-
-  .dark .glass-card {
-    background-color: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1.5px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  }
-
-  .dark .glass-navbar {
-    background-color: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
-  .dark .glass-chat {
-    background-color: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  }
-
-  .dark .glass-footer {
-    background-color: rgba(255, 255, 255, 0.04);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-top: 1.5px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
-  .dark .glass-button {
-    background-color: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1.5px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
-  .btn-primary {
-    background-color: rgb(var(--button-bg));
-    color: rgb(var(--button-text));
-    padding: .9rem 1.25rem;
-    border-radius: .75rem;
-  }
-
-  .text-primary { color: rgb(var(--text-primary)); }
-  .text-secondary { color: rgb(var(--text-secondary)); }
-  .text-muted { color: color-mix(in srgb, rgb(var(--text-muted)) 100%, transparent); }
-
-  .glass-hover {
-    transition: all .3s ease;
-  }
-
-  .glass-hover:hover {
-    background-color: rgba(255, 255, 255, 0.6) !important;
-    border-color: rgba(255, 255, 255, 0.8) !important;
-    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  .liquid-card-hover:hover {
+    background-color: var(--glass-fill-hover);
     transform: translateY(-2px);
+    box-shadow: var(--glass-specular), var(--glass-shadow-hover);
   }
 
-  .dark .glass-hover:hover {
-    background-color: rgba(255, 255, 255, 0.12) !important;
-    border-color: rgba(255, 255, 255, 0.25) !important;
-    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
-    transform: translateY(-2px);
+  /* Subtle Neutral Specular Cursor Catchlight */
+  .liquid-spotlight {
+    overflow: hidden;
   }
 
-  .hover-glow {
-    transition: all .3s;
+  .liquid-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      280px circle at var(--mx, 50%) var(--my, 50%),
+      var(--spotlight-color),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
   }
 
-  .hover-glow:hover {
-    color: rgb(var(--button-text));
-    filter: drop-shadow(0 0 8px rgba(var(--accent), 0.6));
+  .liquid-spotlight:hover::after {
+    opacity: 1;
   }
 
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400;
+  .liquid-nav {
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(14px) saturate(175%);
+    -webkit-backdrop-filter: blur(14px) saturate(175%);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75),
+                inset 0 -1px 0 rgba(15, 23, 42, 0.04),
+                0 6px 24px -8px rgba(15, 23, 42, 0.08);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .dark .liquid-nav {
+    background-color: rgba(14, 16, 21, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+                0 10px 30px -10px rgba(0, 0, 0, 0.55);
+  }
+
+  .liquid-pill {
+    background-color: var(--glass-fill);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid var(--glass-border-outer);
+    box-shadow: var(--glass-specular), 0 2px 10px -4px rgba(15, 23, 42, 0.08);
+    transition: all 0.2s ease;
+  }
+
+  .liquid-pill:hover {
+    background-color: var(--glass-fill-hover);
+  }
+
+  .liquid-modal {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(32px) saturate(165%);
+    -webkit-backdrop-filter: blur(32px) saturate(165%);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 28px 70px -16px rgba(15, 23, 42, 0.24);
+  }
+
+  .dark .liquid-modal {
+    background-color: rgba(17, 19, 24, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 80px -16px rgba(0, 0, 0, 0.8);
+  }
+
+  .architectural-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  @keyframes caretBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  .caret-blink {
+    animation: caretBlink 1s steps(1, end) infinite;
+  }
+
+  .text-primary { color: var(--text-primary); }
+  .text-secondary { color: var(--text-secondary); }
+  .text-muted { color: var(--text-muted); }
+
+  .section-kicker {
+    @apply inline-flex items-center gap-2 text-[11px] font-mono font-medium uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400;
   }
 }
 
-/* Alternate section backgrounds to improve separation in dark mode */
-main > section {
-  transition: background-color .35s ease;
-}
-
-/* Light mode: subtle alternation */
-main > section:nth-of-type(odd) {
-  background-color: transparent;
-}
 main > section:nth-of-type(even) {
-  background-color: rgba(0,0,0,0.02);
+  background-color: var(--bg-section-alt);
 }
 
-/* Dark mode: alternate slightly lighter/darker strips for clarity */
-.dark main > section:nth-of-type(odd) {
-  background-color: rgba(255,255,255,0.02);
-}
-.dark main > section:nth-of-type(even) {
-  background-color: rgba(255,255,255,0.04);
+::-webkit-scrollbar {
+  width: 7px;
 }
 
-/* Base glass helper so components using `glass` get consistent theming */
-.glass {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  background-color: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.08);
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.dark .glass {
-  background-color: rgba(0,0,0,0.45);
-  border: 1px solid rgba(255,255,255,0.06);
+::-webkit-scrollbar-thumb {
+  background-color: rgba(107, 114, 128, 0.28);
+  border-radius: 9999px;
 }
 
-/* Chat-specific tweak: make teleported chat slightly brighter in dark mode */
-.dark .glass.chat-panel,
-.dark .glass.chat {
-  background-color: rgba(255,255,255,0.03);
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(107, 114, 128, 0.48);
 }
-

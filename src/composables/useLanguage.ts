@@ -1,340 +1,739 @@
 import { ref, onMounted } from 'vue';
 
 export type Language = 'en' | 'jp';
+export type ProjectCategory = 'all' | 'japan' | 'enterprise' | 'automation';
+
+export interface SystemProject {
+  id: string;
+  category: Exclude<ProjectCategory, 'all'>;
+  title: string;
+  domain: string;
+  period: string;
+  role: string;
+  desc: string;
+  impact: string;
+  stack: string[];
+  icon: 'layers' | 'shield' | 'factory' | 'wallet' | 'cpu' | 'globe';
+  architecture: {
+    client: string;
+    server: string;
+    data: string;
+  };
+  highlights: string[];
+  challenge: string;
+}
 
 export const translations = {
   en: {
     nav: {
       home: 'Home',
-      about: 'About',
-      projects: 'Projects',
-      skills: 'Skills',
+      about: 'Profile',
+      projects: 'Systems',
+      skills: 'Stack',
       contact: 'Contact'
     },
     hero: {
-      badge: 'Available for new opportunities',
-      title1: 'THANT',
-      title2: 'ZIN',
-      title3: 'LIN',
-      desc: "Software Engineer specializing in building high-performance, interactive, and modern web applications with a focus on clean code and user experience.",
-      ctaPrimary: 'View My Work',
-      ctaSecondary: 'Download CV'
+      badge: 'Available for Software Engineering Opportunities',
+      role: 'Full Stack Software Engineer',
+      title1: 'Thant Zin Lin',
+      desc: 'Tokyo-based engineer with 5 years of experience architecting high-reliability enterprise web platforms, APIs, and automated systems using Vue.js, Node.js, C#, and Java.',
+      ctaPrimary: 'Explore Systems',
+      ctaSecondary: 'Download CV',
+      copyEmail: 'Copy Email',
+      emailCopied: 'Email copied to clipboard',
+      location: 'Tokyo · JST',
+      metrics: [
+        { value: '5+ Yrs', label: 'Production Experience' },
+        { value: '7+', label: 'Enterprise Systems' },
+        { value: 'JP / EN', label: 'Bilingual Teams' }
+      ]
     },
     about: {
-      badge: 'About Me',
-      title: 'Passionate about innovation and engineering excellence.',
-      desc: "With about 5 years of experience in the IT industry, I've worked on diverse projects ranging from internal collaboration tools to complex production systems. Currently based in Japan, I focus on delivering robust and scalable solutions using modern technologies like Vue.js, Node.js, and C#.",
+      badge: 'Profile',
+      title: 'Engineering dependable systems with clarity and precision.',
+      desc: 'Over 5 years across Japan and Myanmar, I have worked on Okta identity & authentication platforms, internal collaboration tools, online examination systems, manufacturing trackers, and HR/payroll suites. I prioritize clean architecture, SQL query performance, and transparent Ho-Ren-So teamwork.',
       stats: {
-        exp: 'Years Experience',
-        projects: 'Projects Completed',
-        clients: 'Satisfied Teams'
+        expLabel: 'Experience',
+        expValue: '5 Years',
+        eduLabel: 'Degree',
+        eduValue: 'BSc. CS',
+        locLabel: 'Location',
+        locValue: 'Tokyo, JP'
       },
       features: {
-        code: { title: 'Motivation & Responsibility', desc: 'I take full responsibility for my assigned tasks and strive to contribute to the team\'s success by focusing on quality improvement and meeting deadlines.' },
-        design: { title: 'Eagerness to Learn', desc: 'I adapt to the fast-evolving IT industry by proactively learning and applying technologies such as C#, Java, JavaScript, PostgreSQL, and SQL Server in my projects.' },
-        perf: { title: 'Communication & Teamwork', desc: 'Through my experience with Japanese companies, I fully understand the importance of Ho-Ren-So (Reporting, Contacting, Consulting) and ensure smooth communication to work efficiently within a team.' },
-        access: { title: 'Problem-Solving Skills', desc: 'I flexibly tackle new challenges and quickly acquire necessary skills. My track record includes successfully automating systems using PowerShell and improving operational efficiency by optimizing complex SQL queries.' }
+        code: {
+          title: 'Ownership & Delivery',
+          desc: 'End-to-end accountability from technical design to release, focusing on maintainability and predictable delivery.'
+        },
+        design: {
+          title: 'Pragmatic Stack Mastery',
+          desc: 'Hands-on fluency across Vue.js, Node.js, C#, Java, PostgreSQL, and SQL Server tailored to enterprise reliability.'
+        },
+        perf: {
+          title: 'Ho-Ren-So & Alignment',
+          desc: 'Proven collaboration in Japanese corporate engineering teams with proactive reporting and crisp documentation.'
+        },
+        access: {
+          title: 'Automation & SQL Tuning',
+          desc: 'Track record automating operational batches via PowerShell and optimizing complex SQL queries for throughput.'
+        }
       }
     },
     projects: {
-      badge: 'Portfolio',
-      title: 'Selected Projects',
-      desc: 'A collection of my work, ranging from interactive games to management systems.',
-      viewAll: 'View All Projects',
-      explore: 'Explore Project',
+      badge: 'Case Studies',
+      title: 'Selected Enterprise Systems',
+      desc: 'Production platforms engineered for Japanese and enterprise teams. Select any system to inspect its architecture.',
+      viewAll: 'GitHub Profile',
+      roleLabel: 'Role',
+      impactLabel: 'Focus',
+      closeModal: 'Close',
+      archTitle: 'System Architecture',
+      clientTier: 'Client / Interface',
+      serverTier: 'Service / Logic',
+      dataTier: 'Data / Infrastructure',
+      highlightsTitle: 'Key Engineering Contributions',
+      challengeTitle: 'Technical Challenge Solved',
+      filters: {
+        all: 'All Systems',
+        japan: 'Japan',
+        enterprise: 'Enterprise',
+        automation: 'Automation'
+      },
       items: [
         {
-          id: 'drum',
-          title: 'Drum Kit Player',
-          desc: 'An interactive web-based drum kit player built with JavaScript.',
-          img: '../images/drum.png',
-          live: 'https://thantzin-tz.github.io/drum-kit/',
-          repo: 'https://github.com/thantzin-tz/drum-kit'
+          id: 'user-id-platform',
+          category: 'japan',
+          title: 'User ID & Authentication Platform Implementation',
+          domain: 'Manufacturing (IAM) · Japan',
+          period: '2026/05 – 2026/07',
+          role: 'SE · 10-Person Team',
+          desc: 'Migrated legacy LDAP Manager to an Okta-centered authentication and user ID platform with SAP SuccessFactors auto-provisioning, Active Directory / Entra ID SSO (SAML/OIDC), CrowdStrike MFA, and Taegis ManagedXDR monitoring.',
+          impact: 'Owned Requirements Definition (review revisions, verification evidence, AD group push runbooks) and Basic Design (system/licensing/network specs, non-functional & ops design, issue tracking).',
+          stack: ['Okta', 'Okta Workflows', 'Active Directory', 'Entra ID', 'CrowdStrike', 'Taegis ManagedXDR'],
+          icon: 'shield',
+          architecture: {
+            client: 'Enterprise Apps (SAML / OIDC) · CrowdStrike MFA',
+            server: 'Okta / Okta Workflows · SAP SuccessFactors Sync',
+            data: 'Active Directory · Entra ID · Taegis ManagedXDR'
+          },
+          highlights: [
+            'Reviewed and resolved customer comments on Requirements Definition specs, collected verification evidence, and authored/updated AD group push procedure manuals.',
+            'Authored Basic Design specifications covering overview, glossary, system architecture, realized features, licensing composition, and communication topology.',
+            'Designed non-functional requirements, operations/maintenance workflows (account management, SSO integration, monitoring, log operations, post-migration AD/Okta re-push tasks), and cross-phase issue lists.'
+          ],
+          challenge: 'Bridging specification gaps between Requirements Definition and Basic Design while aligning post-migration AD group updates with automated Okta re-push operations.'
         },
         {
-          id: 'simon',
-          title: 'Simon Game',
-          desc: 'A classic memory game built with JavaScript and CSS animations.',
-          img: '../images/simon.png',
-          live: 'https://thantzin-tz.github.io/simon-game/',
-          repo: 'https://github.com/thantzin-tz/simon-game'
+          id: 'min-colla',
+          category: 'japan',
+          title: 'Min-Colla — Internal Collaboration System',
+          domain: 'Enterprise SaaS · Japan',
+          period: '2025 – Present',
+          role: 'Lead Frontend / Full Stack',
+          desc: 'Internal communication and cross-team workflow platform supporting daily enterprise collaboration in Japan.',
+          impact: 'Led Vue.js frontend architecture, Dockerized team environments, and code quality standards.',
+          stack: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker'],
+          icon: 'layers',
+          architecture: {
+            client: 'Vue.js Modular SPA',
+            server: 'Node.js REST Services',
+            data: 'PostgreSQL + Docker'
+          },
+          highlights: [
+            'Architected reusable component patterns and state flows in Vue.js for daily internal workflows.',
+            'Standardized local and staging setups with Docker to eliminate environment drift across developers.',
+            'Enforced linting, review conventions, and clear separation between UI and API service layers.'
+          ],
+          challenge: 'Eliminated onboarding friction and UI state inconsistencies across rapidly iterating feature modules.'
         },
         {
-          id: 'dice',
-          title: 'Dice Game',
-          desc: 'A simple and fun dice rolling game for two players.',
-          img: '../images/dicegame.png',
-          live: 'https://thantzin-tz.github.io/dicegame/',
-          repo: 'https://github.com/thantzin-tz/dicegame'
+          id: 'online-exam',
+          category: 'japan',
+          title: 'Online Examination Platform',
+          domain: 'EdTech · Japan',
+          period: '2025',
+          role: 'Full Stack Developer',
+          desc: 'Web-based assessment system managing candidate test sessions, strict timing controls, and automated evaluation.',
+          impact: 'Engineered responsive exam workflows and Express APIs backed by transactional MySQL persistence.',
+          stack: ['Vue.js', 'Node.js', 'Express', 'MySQL'],
+          icon: 'shield',
+          architecture: {
+            client: 'Vue.js Exam Interface',
+            server: 'Node.js / Express API',
+            data: 'MySQL Relational DB'
+          },
+          highlights: [
+            'Built timed examination flows with resilient answer state handling and clean navigation guards.',
+            'Implemented RESTful Express endpoints for exam delivery, submission validation, and scoring.',
+            'Modeled normalized MySQL schemas for questions, candidate sessions, and evaluation logs.'
+          ],
+          challenge: 'Ensuring reliable state synchronization and zero submission loss during concurrent test sessions.'
         },
         {
-          id: 'click2eat',
-          title: 'Click2Eat',
-          desc: 'A food ordering and management platform concept.',
-          img: '../images/click2eat.png',
-          live: 'https://github.com/thantzin-tz/Click2Eat',
-          repo: 'https://github.com/thantzin-tz/Click2Eat'
+          id: 'automotive-prod',
+          category: 'enterprise',
+          title: 'Automotive Production & Mobile System',
+          domain: 'Manufacturing · Enterprise',
+          period: '2024 – 2025',
+          role: 'Full Stack Developer',
+          desc: 'Factory-floor production tracking system paired with dedicated Android operational terminals.',
+          impact: 'Designed Xamarin.Android UIs and tuned complex SQL Server queries to accelerate reporting.',
+          stack: ['C#', 'Xamarin.Android', 'SQL Server'],
+          icon: 'factory',
+          architecture: {
+            client: 'Xamarin.Android App',
+            server: 'C# .NET Services',
+            data: 'SQL Server (Optimized)'
+          },
+          highlights: [
+            'Designed touch-friendly shop-floor UI screens in Xamarin.Android for barcode and status operations.',
+            'Profiled and rewrote multi-join SQL Server queries to substantially reduce report latency.',
+            'Collaborated closely with operations stakeholders to match physical production line workflows.'
+          ],
+          challenge: 'Complex legacy SQL aggregations bottlenecked daily floor dashboards until query plans were refactored.'
         },
         {
-          id: 'gym',
-          title: 'Gym Management System',
-          desc: 'A comprehensive system for managing gym memberships and operations.',
-          img: '../images/gym.png',
-          live: 'https://github.com/thantzin-tz/Gym-Management-System',
-          repo: 'https://github.com/thantzin-tz/Gym-Management-System'
+          id: 'attendance-payroll',
+          category: 'enterprise',
+          title: 'Attendance & Payroll Management Suite',
+          domain: 'HR & Finance · Enterprise',
+          period: '2022 – 2024',
+          role: 'Software Engineer',
+          desc: 'Integrated workforce timekeeping, shift validation, and monthly payroll calculation platform.',
+          impact: 'Built core Spring Boot business logic with PostgreSQL transactional integrity.',
+          stack: ['Java', 'Spring Boot', 'JavaScript', 'PostgreSQL'],
+          icon: 'wallet',
+          architecture: {
+            client: 'JavaScript Admin Portal',
+            server: 'Java Spring Boot',
+            data: 'PostgreSQL ACID Store'
+          },
+          highlights: [
+            'Implemented attendance rules, leave deductions, and overtime calculations in Java Spring Boot.',
+            'Maintained strict PostgreSQL transaction boundaries for auditable monthly payroll runs.',
+            'Built interactive reporting tables and validation views in JavaScript.'
+          ],
+          challenge: 'Handling edge-case shift rules and retroactive attendance adjustments without breaking payroll accuracy.'
         },
-      ]
+        {
+          id: 'identity-batch',
+          category: 'automation',
+          title: 'Identity Management Batch Rebuild',
+          domain: 'Infrastructure · Automation',
+          period: 'Enterprise Project',
+          role: 'Backend & Automation',
+          desc: 'Modernized scheduled identity synchronization and account lifecycle batch processing pipelines.',
+          impact: 'Automated operational workflows with PowerShell and improved batch reliability.',
+          stack: ['C#', '.NET', 'PowerShell', 'SQL Server'],
+          icon: 'cpu',
+          architecture: {
+            client: 'Scheduled Job Runner',
+            server: 'C# / PowerShell Pipeline',
+            data: 'SQL Server Directory'
+          },
+          highlights: [
+            'Rebuilt fragile manual provisioning steps into deterministic C# and PowerShell automation scripts.',
+            'Added structured logging and failure recovery hooks for unattended nightly batch execution.',
+            'Reduced manual administrative intervention during user onboarding and offboarding cycles.'
+          ],
+          challenge: 'Replacing error-prone legacy scripts with idempotent, observable batch execution.'
+        },
+        {
+          id: 'recruitment-portal',
+          category: 'enterprise',
+          title: 'Recruitment & Corporate Web Portal',
+          domain: 'Web Platform · Enterprise',
+          period: 'Enterprise Project',
+          role: 'Web Developer',
+          desc: 'Candidate application portal and corporate web system streamlining screening and applicant tracking.',
+          impact: 'Delivered responsive multi-device pages and structured database-backed search workflows.',
+          stack: ['ASP.NET', 'JavaScript', 'jQuery', 'SQL Server'],
+          icon: 'globe',
+          architecture: {
+            client: 'Responsive Web UI',
+            server: 'ASP.NET MVC / Web',
+            data: 'SQL Server Store'
+          },
+          highlights: [
+            'Developed applicant intake forms, screening stage views, and filtered candidate search.',
+            'Ensured responsive layout fidelity across desktop and mobile browsers.',
+            'Integrated backend validation and clean SQL Server data access layers.'
+          ],
+          challenge: 'Providing fast multi-criteria applicant filtering while keeping form UX straightforward for HR reviewers.'
+        }
+      ] as SystemProject[]
     },
     skills: {
-      badge: 'Expertise',
-      title: 'Technical Skills',
-      journeyBadge: 'Journey',
+      badge: 'Capabilities',
+      title: 'Interactive Tech Stack',
+      skillHint: 'Select a technology to see where it was applied',
+      allSkillsLabel: 'All Technologies',
+      journeyBadge: 'Career',
       journeyTitle: 'Work Experience',
       categories: {
-        frontend: 'Frontend',
-        backend: 'Backend & Tools'
+        languages: 'Languages & Frameworks',
+        databases: 'Databases',
+        iam: 'Identity, Security & Platforms',
+        infra: 'Environment & Tooling'
       },
       experience: [
         {
-          period: '2025/07 - Present',
-          role: 'Full Stack Developer',
-          company: 'Japan (Internal Collaboration System)',
-          desc: 'Leading frontend development with Vue.js, Node.js, and PostgreSQL. Focused on environment setup with Docker and code quality improvement.'
+          period: '2026/05 – 2026/07',
+          role: 'System Engineer (SE) · Requirements & Basic Design',
+          company: 'Japan · Manufacturing (Authentication Platform · 10-Person Team)',
+          desc: 'Led Requirements Definition and Basic Design for migrating LDAP Manager to an Okta-centered identity platform (SAP SuccessFactors provisioning, AD/Entra ID SSO, CrowdStrike MFA, Taegis ManagedXDR log monitoring). Delivered design specs, non-functional/operations design, verification evidence, and AD group push procedures.',
+          tags: ['Okta', 'Okta Workflows', 'Active Directory', 'Entra ID', 'CrowdStrike', 'Taegis ManagedXDR', 'Windows 11']
         },
         {
-          period: '2025/04 - 2025/06',
+          period: '2025/07 – Present',
           role: 'Full Stack Developer',
-          company: 'Japan (Online Examination System)',
-          desc: 'Developed a web-based examination system using Vue.js, Node.js, Express, and MySQL.'
+          company: 'Japan · Internal Collaboration System',
+          desc: 'Leading frontend development with Vue.js, Node.js, and PostgreSQL. Standardized Docker-based environments and elevated codebase quality.',
+          tags: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker']
         },
         {
-          period: '2024/03 - 2025/02',
+          period: '2025/04 – 2025/06',
           role: 'Full Stack Developer',
-          company: 'Myanmar (Production System)',
-          desc: 'Designed and developed UI for Android applications using Xamarin.Android and optimized SQL queries.'
+          company: 'Japan · Online Examination System',
+          desc: 'Developed a web-based examination system using Vue.js, Node.js, Express, and MySQL with a focus on reliability.',
+          tags: ['Vue.js', 'Node.js', 'Express', 'MySQL']
         },
         {
-          period: '2022/04 - 2024/02',
+          period: '2024/03 – 2025/02',
+          role: 'Full Stack Developer',
+          company: 'Myanmar · Production System',
+          desc: 'Designed and built Android client UIs with Xamarin.Android (C#) and optimized SQL Server queries for manufacturing workflows.',
+          tags: ['C#', 'Xamarin.Android', 'SQL Server']
+        },
+        {
+          period: '2022/04 – 2024/02',
           role: 'Programmer',
-          company: 'Myanmar (Attendance & Payroll Systems)',
-          desc: 'Built management systems using Java Spring Boot, JavaScript, and PostgreSQL.'
+          company: 'Myanmar · Attendance & Payroll Systems',
+          desc: 'Built enterprise HR management systems using Java Spring Boot, JavaScript, and PostgreSQL.',
+          tags: ['Java', 'Spring Boot', 'JavaScript', 'PostgreSQL']
         }
       ]
     },
     contact: {
       badge: 'Contact',
-      title: "Let's connect and build something great.",
-      desc: "I'm always open to discussing new opportunities and creative ideas. Feel free to reach out to me.",
-      emailLabel: 'Email Me',
+      title: "Let's discuss your next engineering initiative.",
+      desc: 'Open to full-time software engineering roles in Tokyo and select technical collaborations.',
+      emailLabel: 'Email',
       locationLabel: 'Location',
-      callLabel: 'Call Me',
+      callLabel: 'Phone',
+      copyHint: 'Copy',
       form: {
-        name: 'Your Name',
-        email: 'Email Address',
+        name: 'Name',
+        email: 'Email',
         subject: 'Subject',
-        message: 'Your Message',
+        message: 'Message',
         submit: 'Send Message',
         sending: 'Sending...',
-        success: "Message sent successfully! I'll get back to you soon."
+        success: "Message sent. Thank you—I'll respond shortly."
       }
     },
+    palette: {
+      placeholder: 'Search sections, systems, or actions...',
+      empty: 'No matching commands found.',
+      navigate: 'Navigate',
+      systems: 'Inspect System Architecture',
+      actions: 'Quick Actions',
+      toggleTheme: 'Toggle Light / Dark Theme',
+      toggleLang: 'Switch Language (EN / JP)',
+      copyEmail: 'Copy Email Address',
+      downloadCv: 'Download CV (PDF)',
+      openAi: 'Ask AI Portfolio Assistant',
+      shortcutHint: 'ESC to close · ↑↓ to select · ↵ to run'
+    },
     chat: {
-      title: 'TZ AI',
+      title: 'TZL Assistant',
       status: 'Online',
-      placeholder: 'Ask me anything...',
-      initial: "Hi! I'm Thant Zin Lin's AI assistant. How can I help you today?",
+      placeholder: 'Ask about experience, stack, or systems...',
+      initial: "Hello! I'm Thant Zin Lin's portfolio assistant. Ask me about his enterprise projects, tech stack, or experience in Japan.",
       questions: [
-        "Tell me about yourself",
-        "What are your skills?",
-        "Show me your projects",
-        "How can I contact you?",
-        "What are your strengths?",
-        "Tell me more about you"
+        'Summarize your experience',
+        'What is your core tech stack?',
+        'Tell me about your enterprise systems',
+        'What are your key strengths?',
+        'How can I contact you?'
       ],
-      systemInstruction: "You are a professional AI assistant for Thant Zin Lin's developer portfolio. Thant Zin Lin is a Senior Software Engineer with 5 years of real-world experience, currently based in Japan (Tokyo). He specializes in building high-performance, interactive web applications with clean code and excellent user experience. His core expertise includes Vue.js, Node.js, C#, Java, TypeScript, and SQL (SQL Server, PostgreSQL, MySQL). His real professional projects include: Min-Colla (Internal Collaboration System), Online Exam System, Production Management System, Attendance Management System, Payroll Management System, Identity Management System Batch Rebuild, Production System (Automotive), Recruitment System, and Web Page Development. He has strong experience with both frontend and backend development, database optimization, system automation using PowerShell, and working efficiently within Japanese corporate teams. He is passionate about continuous learning, problem-solving, and delivering robust, scalable solutions. Be professional, friendly, concise, and highlight his professional achievements and real work experience. If you don't know the answer, suggest contacting him via the contact form.",
+      systemInstruction:
+        "You are a professional AI assistant for Thant Zin Lin's developer portfolio. Thant Zin Lin is a Full Stack Software Engineer & System Engineer (SE) with 5 years of experience, currently based in Tokyo, Japan. His latest project (2026/05 – 2026/07, 3 months, 10-person team in Japan) was a User ID & Authentication Platform Implementation for manufacturing, migrating legacy LDAP Manager to Okta with SAP SuccessFactors provisioning, Active Directory, Entra ID, SAML/OIDC SSO, CrowdStrike MFA, and Taegis ManagedXDR monitoring—where he owned Requirements Definition and Basic Design. His core stack also includes Vue.js, Node.js, TypeScript/JavaScript, C#, Java (Spring Boot), ASP.NET, PostgreSQL, SQL Server, MySQL, Docker, Windows 11, Okta Workflows, Teams, and Office. Other systems include: Min-Colla (Internal Collaboration System in Japan), Online Examination Platform (Japan), Automotive Production & Xamarin.Android System, Attendance & Payroll Management Suite, Identity Management Batch Rebuild (C#/PowerShell), and Recruitment & Corporate Web Portal. Keep responses concise, factual, and executive-friendly.",
       fallbackResponses: {
-        projects: "Thant Zin Lin has worked on real-world projects including: Min-Colla (Internal Collaboration System), Online Exam System, Production Management System, Attendance Management System, Payroll Management System, Identity Management System Batch Rebuild, Production System (Automotive), Recruitment System, and Web Page Development. You can see details in the Projects section!",
-        skills: "His core tech stack includes Vue.js, Node.js, C#, Java, TypeScript, SQL Server, PostgreSQL, MySQL, Docker, and more. He is experienced in both frontend and backend development, database optimization, and system automation using PowerShell.",
-        contact: "You can reach Thant Zin Lin via the contact form on this page. He is also active on GitHub!",
-        experience: "Thant Zin Lin is a Senior Software Engineer with 5+ years of real-world experience, currently based in Japan (Tokyo). He specializes in building high-performance, interactive web applications with a focus on clean code and user experience.",
-        strengths: "Thant Zin Lin's key strengths are: (1) Motivation & Responsibility - He takes full responsibility for assigned tasks and focuses on quality improvement and meeting deadlines. (2) Eagerness to Learn - He continuously learns and applies new technologies to projects. (3) Communication & Teamwork - He understands the importance of Ho-Ren-So (Reporting, Contacting, Consulting) and ensures smooth team communication. (4) Problem-Solving Skills - He flexibly tackles new challenges and quickly acquires necessary skills, with a track record of automating systems and optimizing SQL queries.",
-        about: "Thant Zin Lin is passionate about innovation and engineering excellence. With 5 years of experience in the IT industry, he has worked on diverse projects from internal collaboration tools to complex production systems. Currently based in Japan, he holds a BSc in Computer Science and focuses on delivering robust and scalable solutions using modern technologies.",
-        default: "I'm Thant Zin Lin's AI assistant. I can tell you about his real projects, skills, or experience. Try asking a specific question!"
+        projects:
+          'Thant Zin Lin most recently served as SE on a 10-person Okta User ID & Authentication Platform migration in Japan (2026/05–2026/07), alongside Min-Colla, an Online Examination Platform, an Automotive Production & Mobile System, and an Attendance & Payroll Suite.',
+        skills:
+          'His stack spans Vue.js, Node.js, TypeScript/JavaScript, C#, Java (Spring Boot), ASP.NET, PostgreSQL, SQL Server, MySQL, Docker, plus IAM & Security tools: Okta, Okta Workflows, Active Directory, Entra ID, CrowdStrike, Taegis ManagedXDR, and PowerShell.',
+        contact:
+          'You can reach Thant Zin Lin at thantzinlin.dev@gmail.com, by phone at +81 070-1556-5647, or through the contact form on this page.',
+        experience:
+          'Thant Zin Lin is a Tokyo-based Full Stack Software Engineer with 5 years of experience delivering production systems across Japan and Myanmar, holding a BSc in Computer Science.',
+        strengths:
+          'Key strengths include full-cycle ownership, Japanese corporate Ho-Ren-So communication, SQL query optimization, PowerShell workflow automation, and rapid adaptation across Vue.js, C#, and Java stacks.',
+        about:
+          'Thant Zin Lin is a Tokyo-based software engineer with 5 years of experience building robust enterprise web applications, databases, and internal collaboration platforms.',
+        default:
+          "I can share details on Thant Zin Lin's enterprise systems, technical stack, work history in Japan, or contact information. What would you like to know?"
       }
     },
     footer: {
-      rights: '© 2026 THANT ZIN LIN. All rights reserved.',
-      backToTop: 'Back to Top',
-      privacy: 'Privacy Policy',
-      terms: 'Terms of Service',
-      cookies: 'Cookie Settings'
+      rights: '© 2026 Thant Zin Lin. All rights reserved.'
     }
   },
   jp: {
     nav: {
       home: 'ホーム',
-      about: '自己紹介',
-      projects: 'プロジェクト',
-      skills: 'スキル',
+      about: 'プロフィール',
+      projects: '開発実績',
+      skills: '経歴・技術',
       contact: 'お問い合わせ'
     },
     hero: {
       badge: '新しい機会を募集中',
-      title1: 'タン',
-      title2: 'ジン',
-      title3: 'リン',
-      desc: "クリーンコードとユーザーエクスペリエンスに重点を置いた、高性能でインタラクティブな最新のウェブアプリケーションの構築を専門とするシニアフロントエンドエンジニアです。",
-      ctaPrimary: '作品を見る',
-      ctaSecondary: '履歴書をダウンロード'
+      role: 'フルスタック ソフトウェアエンジニア',
+      title1: 'タン・ジン・リン',
+      desc: '東京を拠点に、実務経験5年。Vue.js、Node.js、C#、Javaを用いて、堅牢な業務システムやWebアプリケーションの設計・開発を一貫して手掛けています。',
+      ctaPrimary: '開発実績を見る',
+      ctaSecondary: '職務経歴書 (CV)',
+      copyEmail: 'メールをコピー',
+      emailCopied: 'メールアドレスをコピーしました',
+      location: '東京 · JST',
+      metrics: [
+        { value: '5年以上', label: '実務開発経験' },
+        { value: '7+', label: '業務システム構築' },
+        { value: '日 / 英', label: 'バイリンガル対応' }
+      ]
     },
     about: {
-      badge: '自己紹介',
-      title: 'イノベーションとエンジニアリングの卓越性に情熱を注いでいます。',
-      desc: "IT業界で約5年の経験を持ち、社内コラボレーションツールから複雑な生産システムまで、多様なプロジェクトに携わってきました。現在は日本を拠点に、Vue.js、Node.js、C#などの最新技術を用いて、堅牢で拡張性の高いソリューションの提供に注力しています。",
+      badge: 'プロフィール',
+      title: '正確性と堅牢性を重視したシステム開発。',
+      desc: '日本およびミャンマーにて約5年間、Okta認証・ユーザーID管理基盤（要件定義・基本設計）、社内コラボレーションツール、オンライン試験システム、生産管理システム、勤怠・給与管理システムなど多様な業務開発に従事してきました。クリーンな設計、SQLの最適化、報連相に基づく円滑なチーム協働を強みとしています。',
       stats: {
-        exp: '経験年数',
-        projects: '完了したプロジェクト',
-        clients: '満足したチーム'
+        expLabel: '実務経験',
+        expValue: '5年',
+        eduLabel: '学位',
+        eduValue: '情報工学学士',
+        locLabel: '拠点',
+        locValue: '東京・日本'
       },
       features: {
-        code: { title: '仕事への責任感', desc: '割り当てられたタスクに全責任を持ち、品質向上と期限厳守に注力することで、チームの成功に貢献するよう努めています。' },
-        design: { title: '学習への意欲', desc: '進化するIT業界に適応するため、C#、Java、JavaScript、PostgreSQL、SQL Serverなどの技術を積極的に学習し、プロジェクトに応用しています。' },
-        perf: { title: 'コミュニケーションと協働', desc: '日本の企業での経験を通じて、報告・連絡・相談（ホウレンソウ）の重要性を十分に理解し、チーム内での円滑なコミュニケーションを心がけています。' },
-        access: { title: '問題解決スキル', desc: '新しい課題に柔軟に対応し、必要なスキルを素早く習得できます。PowerShellを使用したシステムの自動化やSQL クエリの最適化による業務効率化の実績があります。' }
+        code: {
+          title: '責任感と完遂力',
+          desc: '要件把握からリリースまで主体的に責任を持ち、保守性と品質、納期の遵守を徹底します。'
+        },
+        design: {
+          title: '技術への適応力',
+          desc: 'Vue.js、Node.js、C#、Java、PostgreSQL、SQL Serverなど、現場要件に最適な技術を迅速に習得・活用します。'
+        },
+        perf: {
+          title: '報連相とチーム協働',
+          desc: '日本企業での実務を通じて培った報告・連絡・相談を徹底し、認識齟齬のない開発推進を行います。'
+        },
+        access: {
+          title: '自動化・最適化',
+          desc: 'PowerShellを用いた運用バッチの自動化や、複雑なSQLクエリのチューニングによる処理改善の実績があります。'
+        }
       }
     },
     projects: {
-      badge: 'ポートフォリオ',
-      title: '厳選されたプロジェクト',
-      desc: 'インタラクティブなゲームから管理システムまで、私の作品のコレクションです。',
-      viewAll: 'すべてのプロジェクトを見る',
-      explore: 'プロジェクトを詳しく見る',
+      badge: '開発実績',
+      title: '主な担当システム',
+      desc: '企業向け業務システム、教育・製造・人事領域での実務開発実績です。カードをクリックするとアーキテクチャ詳細を確認できます。',
+      viewAll: 'GitHubを見る',
+      roleLabel: '担当',
+      impactLabel: '主な取り組み',
+      closeModal: '閉じる',
+      archTitle: 'システム構成',
+      clientTier: 'クライアント / UI',
+      serverTier: 'サービス / ロジック',
+      dataTier: 'データ / インフラ',
+      highlightsTitle: '主な開発・貢献内容',
+      challengeTitle: '解決した技術課題',
+      filters: {
+        all: 'すべて',
+        japan: '日本実績',
+        enterprise: '業務基盤',
+        automation: '自動化'
+      },
       items: [
         {
-          id: 'drum',
-          title: 'ドラムキットプレーヤー',
-          desc: 'JavaScriptで構築されたインタラクティブなウェブベースのドラムキットプレーヤー。',
-          img: '../images/drum.png',
-          live: 'https://thantzin-tz.github.io/drum-kit/',
-          repo: 'https://github.com/thantzin-tz/drum-kit'
+          id: 'user-id-platform',
+          category: 'japan',
+          title: 'ユーザーID管理基盤導入プロジェクト',
+          domain: '製造業（認証基盤）· 日本',
+          period: '2026/05 – 2026/07',
+          role: 'SE · 10名体制',
+          desc: '従来のLDAP Managerを廃止し、Oktaを中心とした次期認証・ユーザーID管理基盤へ移行。SAP SuccessFactors連携の自動IDプロビジョニング、Active Directory / Entra ID・業務アプリSSO（SAML/OIDC）、CrowdStrike MFA、Taegis ManagedXDR監視基盤を構築。',
+          impact: '要件定義（レビュー対応・検証エビデンス取得・ADグループプッシュ手順書）および基本設計（構成/ライセンス/通信設計・非機能/運用保守設計・課題管理）を担当。',
+          stack: ['Okta', 'Okta Workflows', 'Active Directory', 'Entra ID', 'CrowdStrike', 'Taegis ManagedXDR'],
+          icon: 'shield',
+          architecture: {
+            client: '業務アプリ SSO (SAML / OIDC) · CrowdStrike MFA',
+            server: 'Okta / Okta Workflows · SAP SuccessFactors連携',
+            data: 'Active Directory · Entra ID · Taegis ManagedXDR'
+          },
+          highlights: [
+            '要件定義書に対する顧客レビューコメントの確認・修正対応、検証エビデンス取得、ADグループプッシュ手順書の作成・更新を実施。',
+            '基本設計書（はじめに、用語集、システム全体概要、実現機能、ライセンス構成、通信構成）および非機能要件・運用保守設計（アカウント管理、SSO連携、監視設計、ログ運用設計）を作成。',
+            '移行後の運用保守タスク（ADグループ名変更に伴うOkta側再プッシュ運用等）を整理し、要件定義と基本設計間の不足事項を洗い出して検討課題一覧を作成・管理。'
+          ],
+          challenge: '要件定義と基本設計間の不足事項や認識差異を解消し、AD・Okta・人事連携・監視運用を統合した運用保守設計を策定。'
         },
         {
-          id: 'simon',
-          title: 'サイモンゲーム',
-          desc: 'JavaScriptとCSSアニメーションで構築されたクラシックな記憶ゲーム。',
-          img: '../images/simon.png',
-          live: 'https://thantzin-tz.github.io/simon-game/',
-          repo: 'https://github.com/thantzin-tz/simon-game'
+          id: 'min-colla',
+          category: 'japan',
+          title: 'みんコラ（社内コラボレーションシステム）',
+          domain: '社内業務SaaS · 日本',
+          period: '2025 – 現在',
+          role: 'フロントエンド主導 / フルスタック',
+          desc: '部門間の情報共有や業務連携を支える社内コラボレーションWebプラットフォーム。',
+          impact: 'Vue.jsによるUI設計・実装、Docker開発環境の整備、コード品質の標準化をリード。',
+          stack: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker'],
+          icon: 'layers',
+          architecture: {
+            client: 'Vue.js モジュラーSPA',
+            server: 'Node.js REST API',
+            data: 'PostgreSQL + Docker'
+          },
+          highlights: [
+            '日常業務に直結する再利用可能なVue.jsコンポーネント設計と状態管理を構築。',
+            'Dockerによる開発環境標準化を推進し、メンバー間の環境差異を解消。',
+            'UI層とAPI通信層の責務分離およびコードレビュー品質基準を整備。'
+          ],
+          challenge: '機能追加が続く中でもUI状態の整合性とチーム開発の立ち上げ速度を両立。'
         },
         {
-          id: 'dice',
-          title: 'ダイスゲーム',
-          desc: '2人用のシンプルで楽しいサイコロ転がしゲーム。',
-          img: '../images/dicegame.png',
-          live: 'https://thantzin-tz.github.io/dicegame/',
-          repo: 'https://github.com/thantzin-tz/dicegame'
+          id: 'online-exam',
+          category: 'japan',
+          title: 'オンライン試験システム',
+          domain: '教育システム · 日本',
+          period: '2025',
+          role: 'フルスタック開発',
+          desc: '受験者のセッション管理、制限時間制御、自動採点機能を備えたWeb試験システム。',
+          impact: '安定したAPI設計と直感的な受験UIを構築し、高い信頼性を実現。',
+          stack: ['Vue.js', 'Node.js', 'Express', 'MySQL'],
+          icon: 'shield',
+          architecture: {
+            client: 'Vue.js 受験画面',
+            server: 'Node.js / Express API',
+            data: 'MySQL リレーショナルDB'
+          },
+          highlights: [
+            '制限時間管理と回答保持を備えた堅牢な試験進行UIをVue.jsで実装。',
+            'Expressによる試験配信・回答検証・自動採点REST APIを構築。',
+            '問題マスタ・受験ログを整合性高く管理するMySQLスキーマを設計。'
+          ],
+          challenge: '同時受験環境における回答状態の同期とデータ欠損ゼロの担保。'
         },
         {
-          id: 'click2eat',
-          title: 'Click2Eat',
-          desc: '食品注文および管理プラットフォームのコンセプト。',
-          img: '../images/click2eat.png',
-          live: 'https://github.com/thantzin-tz/Click2Eat',
-          repo: 'https://github.com/thantzin-tz/Click2Eat'
+          id: 'automotive-prod',
+          category: 'enterprise',
+          title: '自動車生産管理・モバイル連携システム',
+          domain: '製造業 · 業務システム',
+          period: '2024 – 2025',
+          role: 'フルスタック開発',
+          desc: '製造現場の工程管理および専用Android端末向けアプリケーションの開発・保守。',
+          impact: 'Xamarin.AndroidのUI実装とSQL Serverクエリ最適化による集計高速化を実施。',
+          stack: ['C#', 'Xamarin.Android', 'SQL Server'],
+          icon: 'factory',
+          architecture: {
+            client: 'Xamarin.Android 端末',
+            server: 'C# .NET サービス',
+            data: 'SQL Server (高速化)'
+          },
+          highlights: [
+            '工場現場での操作性を重視したXamarin.Android端末UIを設計・実装。',
+            '複雑な結合クエリを分析・リファクタリングし、集計レポートの表示速度を改善。',
+            '現場担当者と密に連携し、実ラインの運用に即した画面フローを実現。'
+          ],
+          challenge: '大規模テーブル結合による集計遅延を実行計画の見直しにより解消。'
         },
         {
-          id: 'gym',
-          title: 'ジム管理システム',
-          desc: 'ジムの会員資格と運営を管理するための包括的なシステム。',
-          img: '../images/gym.png',
-          live: 'https://github.com/thantzin-tz/Gym-Management-System',
-          repo: 'https://github.com/thantzin-tz/Gym-Management-System'
+          id: 'attendance-payroll',
+          category: 'enterprise',
+          title: '勤怠・給与管理システム',
+          domain: '人事・労務 · 業務システム',
+          period: '2022 – 2024',
+          role: 'ソフトウェアエンジニア',
+          desc: '出退勤記録、シフト整合性チェック、月次給与計算を一元管理する業務基盤。',
+          impact: 'Spring Bootによる業務ロジック実装とPostgreSQLの整合性設計を担当。',
+          stack: ['Java', 'Spring Boot', 'JavaScript', 'PostgreSQL'],
+          icon: 'wallet',
+          architecture: {
+            client: 'JavaScript 管理画面',
+            server: 'Java Spring Boot',
+            data: 'PostgreSQL トランザクションDB'
+          },
+          highlights: [
+            '勤怠ルール、休暇控除、残業計算ロジックをJava Spring Bootで実装。',
+            '月次給与確定処理におけるPostgreSQLのトランザクション整合性を確保。',
+            '管理者向けの集計表示および入力検証UIをJavaScriptで構築。'
+          ],
+          challenge: '複雑なシフト例外や遡及修正が発生しても給与計算の正確性を維持。'
         },
-      ]
+        {
+          id: 'identity-batch',
+          category: 'automation',
+          title: 'ID管理システム バッチ再構築',
+          domain: '基盤システム · 自動化',
+          period: '業務プロジェクト',
+          role: 'バックエンド / 自動化',
+          desc: 'アカウント連携および権限同期を行う夜間バッチ処理基盤の刷新。',
+          impact: 'PowerShellを用いた運用自動化と障害検知・保守性の向上を達成。',
+          stack: ['C#', '.NET', 'PowerShell', 'SQL Server'],
+          icon: 'cpu',
+          architecture: {
+            client: '定期実行スケジューラ',
+            server: 'C# / PowerShell パイプライン',
+            data: 'SQL Server 連携基盤'
+          },
+          highlights: [
+            '属人化していた手動プロビジョニング手順をC#とPowerShellで完全自動化。',
+            '夜間バッチ向けの構造化ログ出力とリトライ・異常検知フックを実装。',
+            '入退社サイクルに伴う運用負荷とヒューマンエラーを大幅に削減。'
+          ],
+          challenge: '既存スクリプトの冪等性不足を解消し、安全に再実行可能なバッチ基盤へ刷新。'
+        },
+        {
+          id: 'recruitment-portal',
+          category: 'enterprise',
+          title: '採用管理・Webポータル開発',
+          domain: 'Web基盤 · 業務システム',
+          period: '業務プロジェクト',
+          role: 'Webデベロッパー',
+          desc: '応募者情報の管理および選考進捗を効率化する採用ポータル・Webサイト構築。',
+          impact: 'マルチデバイス対応UIとデータベース連携検索機能を実装。',
+          stack: ['ASP.NET', 'JavaScript', 'jQuery', 'SQL Server'],
+          icon: 'globe',
+          architecture: {
+            client: 'レスポンシブ Web UI',
+            server: 'ASP.NET MVC / Web',
+            data: 'SQL Server DB'
+          },
+          highlights: [
+            '応募フォーム、選考ステータス管理画面、条件付き候補者検索を実装。',
+            'PC・スマートフォン双方で崩れないレスポンシブ画面を構築。',
+            'サーバーサイド入力検証とSQL Serverデータアクセス層を整備。'
+          ],
+          challenge: '複数条件での候補者検索の高速化と採用担当者が迷わない画面構成の両立。'
+        }
+      ] as SystemProject[]
     },
     skills: {
-      badge: '専門知識',
-      title: 'テクニカルスキル',
-      journeyBadge: '経歴',
-      journeyTitle: '職務経験',
+      badge: '技術スタック',
+      title: '対話型スキルマップ',
+      skillHint: '技術をクリックすると関連する実務経験がハイライトされます',
+      allSkillsLabel: 'すべて表示',
+      journeyBadge: '職務経歴',
+      journeyTitle: 'キャリアタイムライン',
       categories: {
-        frontend: 'フロントエンド',
-        backend: 'バックエンド & ツール'
+        languages: '言語・フレームワーク',
+        databases: 'データベース',
+        iam: 'ID管理・セキュリティ基盤',
+        infra: '開発環境・ツール'
       },
       experience: [
         {
-          period: '2025/07 - 現在',
-          role: 'シニアフロントエンドエンジニア',
-          company: '日本 (社内コラボレーションシステム)',
-          desc: 'Vue.js、Node.js、PostgreSQLを使用したフロントエンド開発をリード。Dockerによる環境構築とコード品質の向上に注力。'
+          period: '2026/05 – 2026/07',
+          role: 'SE（要件定義・基本設計）',
+          company: '日本 · 製造業（認証基盤システム · 10名体制）',
+          desc: 'LDAP ManagerからOkta中心の次期認証・ユーザーID管理基盤への移行プロジェクトにて、要件定義（顧客レビュー対応・検証エビデンス取得・ADグループプッシュ手順書作成）および基本設計（システム/ライセンス/通信構成、非機能/運用保守・監視・ログ運用設計、検討課題一覧管理）を担当。',
+          tags: ['Okta', 'Okta Workflows', 'Active Directory', 'Entra ID', 'CrowdStrike', 'Taegis ManagedXDR', 'Windows 11']
         },
         {
-          period: '2025/04 - 2025/06',
-          role: 'フルスタックデベロッパー',
-          company: '日本 (オンライン試験システム)',
-          desc: 'Vue.js、Node.js、Express、MySQLを使用したウェブベースの試験システムを開発。'
+          period: '2025/07 – 現在',
+          role: 'フルスタック開発エンジニア',
+          company: '日本 · 社内コラボレーションシステム',
+          desc: 'Vue.js、Node.js、PostgreSQLを用いたフロントエンド開発を主導。Docker環境の構築と品質改善を推進。',
+          tags: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker']
         },
         {
-          period: '2024/03 - 2025/01',
-          role: 'ソフトウェアエンジニア',
-          company: 'ミャンマー (生産システム)',
-          desc: 'Xamarin.Androidを使用したAndroidアプリケーションのUI設計・開発およびSQLクエリの最適化を担当。'
+          period: '2025/04 – 2025/06',
+          role: 'フルスタック開発エンジニア',
+          company: '日本 · オンライン試験システム',
+          desc: 'Vue.js、Node.js、Express、MySQLを用いたWeb試験システムの設計・開発を担当。',
+          tags: ['Vue.js', 'Node.js', 'Express', 'MySQL']
         },
         {
-          period: '2023/04 - 2024/02',
-          role: 'Javaデベロッパー',
-          company: 'ミャンマー (勤怠・給与管理システム)',
-          desc: 'Java Spring Boot、JavaScript、PostgreSQLを使用して管理システムを構築。'
+          period: '2024/03 – 2025/02',
+          role: 'フルスタック開発エンジニア',
+          company: 'ミャンマー · 生産管理システム',
+          desc: 'Xamarin.Android (C#) によるAndroidアプリのUI開発およびSQL Serverクエリの最適化を実施。',
+          tags: ['C#', 'Xamarin.Android', 'SQL Server']
+        },
+        {
+          period: '2022/04 – 2024/02',
+          role: 'プログラマー',
+          company: 'ミャンマー · 勤怠・給与管理システム',
+          desc: 'Java Spring Boot、JavaScript、PostgreSQLを用いた人事・労務管理システムを構築。',
+          tags: ['Java', 'Spring Boot', 'JavaScript', 'PostgreSQL']
         }
       ]
     },
     contact: {
       badge: 'お問い合わせ',
-      title: '一緒に素晴らしいものを築きましょう。',
-      desc: '新しい機会や創造的なアイデアについて話し合うことを常に楽しみにしています。お気軽にご連絡ください。',
+      title: '開発のご相談・採用に関するご連絡',
+      desc: '東京での正社員ポジションや技術的なご相談など、お気軽にご連絡ください。',
       emailLabel: 'メール',
-      locationLabel: '所在地',
+      locationLabel: '拠点',
       callLabel: '電話',
+      copyHint: 'コピー',
       form: {
         name: 'お名前',
         email: 'メールアドレス',
         subject: '件名',
         message: 'メッセージ',
-        submit: 'メッセージを送信',
+        submit: '送信する',
         sending: '送信中...',
-        success: 'メッセージが正常に送信されました！すぐにご連絡いたします。'
+        success: '送信が完了しました。折り返しご連絡いたします。'
       }
     },
+    palette: {
+      placeholder: 'セクション、開発実績、アクションを検索...',
+      empty: '該当する項目が見つかりません。',
+      navigate: 'セクション移動',
+      systems: 'システム構成を見る',
+      actions: 'クイックアクション',
+      toggleTheme: 'ライト / ダークモード切替',
+      toggleLang: '言語切替 (EN / JP)',
+      copyEmail: 'メールアドレスをコピー',
+      downloadCv: '職務経歴書 (PDF) ダウンロード',
+      openAi: 'AIアシスタントを開く',
+      shortcutHint: 'ESC 閉じる · ↑↓ 選択 · ↵ 実行'
+    },
     chat: {
-      title: 'タン・ジン・リン AI',
+      title: 'TZL アシスタント',
       status: 'オンライン',
-      placeholder: '何でも聞いてください...',
-      initial: 'こんにちは！タン・ジン・リンのAIアシスタントです。何かお手伝いできることはありますか？',
+      placeholder: '経歴や開発実績について質問...',
+      initial: 'こんにちは！タン・ジン・リンのアシスタントです。実務での開発実績や技術スタックについてお気軽にお尋ねください。',
       questions: [
-        "自己紹介をお願いします",
-        "スキルについて教えてください",
-        "プロジェクトを見せてください",
-        "連絡方法は？",
-        "あなたの強みは何ですか？",
-        "もっと詳しく教えてください"
+        '経歴を要約してください',
+        '主な技術スタックは？',
+        '業務システムの実績は？',
+        'あなたの強みは何ですか？',
+        '連絡方法を教えてください'
       ],
-      systemInstruction: "あなたはタン・ジン・リンのデベロッパーポートフォリオ専門のプロフェッショナルAIアシスタントです。タン・ジン・リンはシニアソフトウェアエンジニアで、実務経験は5年以上、現在は日本（東京）を拠点に活動しています。彼はクリーンコードとユーザーエクスペリエンスを重視した高性能でインタラクティブなウェブアプリケーションの構築を専門としています。主な技術スタックはVue.js、Node.js、C#、Java、TypeScript、SQL（SQL Server、PostgreSQL、MySQL）です。実務プロジェクトの実績にはみんコラ（社内コラボレーションシステム）、オンライン試験システム、生産管理システム、勤怠管理システム、給与計算管理システム、ID管理バッチ再構築、自動車生産システム、採用システム、ウェブページ開発があります。フロントエンド・バックエンド両方の開発経験、データベース最適化、PowerShellによるシステム自動化、日本の企業文化での効率的なチームワークに精通しています。継続的な学習、問題解決、堅牢でスケーラブルなソリューション提供に情熱を持っています。プロフェッショナルで親しみやすく、簡潔に対応し、彼の専門的な実績と実務経験を強調してください。回答不明な場合はお問い合わせフォームからの連絡を勧めてください。",
+      systemInstruction:
+        'あなたは東京を拠点とするフルスタックソフトウェアエンジニア兼SE「タン・ジン・リン」のポートフォリオ専属アシスタントです。実務経験は約5年、コンピュータサイエンス学士。最新実績（2026/05～2026/07、3ヶ月、日本・10名体制）は製造業向け「ユーザーID管理基盤導入プロジェクト」で、LDAP ManagerからOkta中心の認証基盤（SAP SuccessFactors連携、Active Directory、Entra ID、SAML/OIDC SSO、CrowdStrike MFA、Taegis ManagedXDRログ監視）への移行においてSEとして要件定義・基本設計を担当しました。開発環境はWindows 11、Okta Workflows、Office、Teamsを使用。その他、Vue.js、Node.js、TypeScript/JavaScript、C#、Java (Spring Boot)、ASP.NET、PostgreSQL、SQL Server、MySQL、Dockerを用いたみんコラ、オンライン試験システム、自動車生産管理システム、勤怠・給与管理システム等の実績があります。簡潔かつプロフェッショナルに回答してください。',
       fallbackResponses: {
-        projects: "タン・ジン・リンは以下の実務プロジェクトに携わってきました：みんコラ（社内コラボレーションシステム）、オンライン試験システム、生産管理システム、勤怠管理システム、給与計算管理システム、ID管理バッチ再構築、自動車生産システム、採用システム、ウェブページ開発。詳細はプロジェクト欄をご覧ください。",
-        skills: "主な技術スタックはVue.js、Node.js、C#、Java、TypeScript、SQL Server、PostgreSQL、MySQL、Dockerなどです。フロントエンド・バックエンド両方の開発経験、データベース最適化、PowerShellによるシステム自動化に精通しています。",
-        contact: "タン・ジン・リンへのご連絡は、このページのお問い合わせフォームからお願いします。GitHubでも活動しています。",
-        experience: "タン・ジン・リンはシニアソフトウェアエンジニアで実務経験5年以上、現在は日本（東京）を拠点に活動しています。クリーンコードとユーザーエクスペリエンスを重視した高性能なウェブアプリケーション開発を専門としています。",
-        strengths: "タン・ジン・リンの主な強みは：（1）仕事への責任感 - 割り当てられたタスクに全責任を持ち、品質向上と期限厳守に注力します。（2）学習への意欲 - 継続的に新しい技術を学び、プロジェクトに応用しています。（3）コミュニケーションと協働 - 報告・連絡・相談（ホウレンソウ）の重要性を理解し、チーム内での円滑なコミュニケーションを心がけています。（4）問題解決スキル - 新しい課題に柔軟に対応し、システム自動化やSQL最適化の実績があります。",
-        about: "タン・ジン・リンはイノベーションとエンジニアリングの卓越性に情熱を注いでいます。IT業界で5年の経験を持ち、社内コラボレーションツールから複雑な生産システムまで、多様なプロジェクトに携わってきました。現在は日本を拠点に、コンピュータサイエンスの学位を持ち、堅牢で拡張性の高いソリューションの提供に注力しています。",
-        default: "私はタン・ジン・リンのAIアシスタントです。実務プロジェクトやスキル、経歴についてご案内できます。ぜひご質問ください！"
+        projects:
+          '最新では2026/05～2026/07に製造業向け「ユーザーID管理基盤導入プロジェクト」（Okta / AD / Entra ID / CrowdStrike / Taegis ManagedXDR）でSEとして要件定義・基本設計を担当しました。その他、みんコラ、オンライン試験システム、生産管理システム、勤怠・給与管理システム等の実績があります。',
+        skills:
+          '技術スタックはVue.js、Node.js、C#、Java、PostgreSQL、SQL Server、MySQL、Dockerに加え、Okta、Okta Workflows、Active Directory、Entra ID、CrowdStrike、Taegis ManagedXDR、Windows 11、Office、Teams等に対応しています。',
+        contact:
+          'thantzinlin.dev@gmail.com または +81 070-1556-5647、あるいはページ下部のお問い合わせフォームよりご連絡いただけます。',
+        experience:
+          '東京を拠点に活動する実務経験5年のフルスタックソフトウェアエンジニアです。日本とミャンマーで業務Web・モバイルシステムの設計開発を担当してきました。',
+        strengths:
+          '強みは、設計からリリースまでの完遂力、日本企業での報連相コミュニケーション、SQLクエリ最適化、PowerShellによる業務自動化です。',
+        about:
+          '東京在住のソフトウェアエンジニアで、IT業界5年の経験を持ちます。企業向けの堅牢なWebアプリケーションやデータベース基盤の構築を専門としています。',
+        default:
+          'タン・ジン・リンの業務システム開発実績、技術スタック、日本での職務経歴などについてご案内できます。ご質問をどうぞ！'
       }
     },
     footer: {
-      rights: '© 2026 タン・ジン・リン. 無断複写・転載を禁じます。',
-      backToTop: 'トップに戻る',
-      privacy: 'プライバシーポリシー',
-      terms: '利用規約',
-      cookies: 'クッキー設定'
+      rights: '© 2026 Thant Zin Lin. All rights reserved.'
     }
   }
 };
@@ -364,7 +763,7 @@ export function useLanguage() {
       const keys = path.split('.');
       let current: any = translations[lang.value];
       for (const key of keys) {
-        if (current[key] === undefined) return path;
+        if (current?.[key] === undefined) return path;
         current = current[key];
       }
       return current;

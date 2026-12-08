@@ -1,86 +1,88 @@
 <script setup lang="ts">
 import { inject, computed } from 'vue';
-import { Code, Layers, Zap, Brain } from 'lucide-vue-next';
+import { ShieldCheck, BookOpen, Users, Terminal } from 'lucide-vue-next';
 import { translations } from '../composables/useLanguage';
 
 const i18nContext = inject('i18n') as any;
 const { t, lang } = i18nContext;
 
-const stats = [
-  { label: 'Experience', value: '5 years' },
-  { label: 'Education', value: 'BSc. Computer Science' },
-  { label: 'Location', value: 'Tokyo, Japan' },
-];
+const stats = computed(() => [
+  { label: t('about.stats.expLabel'), value: t('about.stats.expValue') },
+  { label: t('about.stats.eduLabel'), value: t('about.stats.eduValue') },
+  { label: t('about.stats.locLabel'), value: t('about.stats.locValue') },
+]);
 
 const features = computed(() => {
   const aboutTranslations = translations[lang.value as 'en' | 'jp'].about.features;
-  
   return [
     {
-      icon: Code,
+      icon: ShieldCheck,
       title: aboutTranslations.code.title,
       desc: aboutTranslations.code.desc,
-      color: 'text-blue-400'
     },
     {
-      icon: Layers,
+      icon: BookOpen,
       title: aboutTranslations.design.title,
       desc: aboutTranslations.design.desc,
-      color: 'text-purple-400'
     },
     {
-      icon: Zap,
+      icon: Users,
       title: aboutTranslations.perf.title,
       desc: aboutTranslations.perf.desc,
-      color: 'text-yellow-400'
     },
     {
-      icon: Brain,
+      icon: Terminal,
       title: aboutTranslations.access.title,
       desc: aboutTranslations.access.desc,
-      color: 'text-green-400'
-    }
+    },
   ];
 });
 </script>
 
 <template>
-  <section class="py-24 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-        <!-- Text Content -->
-        <div>
-          <div class="inline-block px-3 py-1 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 text-xs font-bold uppercase tracking-widest mb-4">
-            {{ t('about.badge') }}
-          </div>
-          <h2 class="text-4xl md:text-5xl font-display font-bold mb-6 text-primary">
+  <section class="py-12 md:py-16 relative">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Column: Summary & Key Facts -->
+        <div class="lg:col-span-5">
+          <span class="section-kicker mb-2">01 // {{ t('about.badge') }}</span>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold tracking-tight mb-3.5 text-primary leading-snug">
             {{ t('about.title') }}
           </h2>
-          <p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-8">
+          <p class="text-sm sm:text-[15px] text-secondary leading-relaxed mb-6">
             {{ t('about.desc') }}
           </p>
 
-          <!-- Stats Grid -->
-          <div class="grid grid-cols-3 gap-6 mb-10">
-            <div v-for="stat in stats" :key="stat.label" class="glass p-4 rounded-2xl text-center">
-              <div class="text-2xl md:text-3xl font-bold text-primary mb-1">{{ stat.value }}</div>
-              <div class="text-[10px] uppercase tracking-wider text-gray-500 font-bold">{{ t(stat.label) }}</div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div
+              v-for="stat in stats"
+              :key="stat.label"
+              class="liquid-glass liquid-spotlight rounded-2xl p-3.5"
+            >
+              <div class="text-sm sm:text-base font-display font-bold text-primary leading-tight mb-1">
+                {{ stat.value }}
+              </div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-muted">
+                {{ stat.label }}
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Features Grid -->
-        <div class="grid sm:grid-cols-2 gap-6">
-          <div 
-            v-for="feature in features" 
+        <!-- Right Column: Core Pillars -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-3.5">
+          <div
+            v-for="feature in features"
             :key="feature.title"
-            class="glass glass-hover p-8 rounded-3xl group"
+            class="liquid-glass liquid-card-hover liquid-spotlight p-5 rounded-2xl group"
           >
-            <div class="w-12 h-12 rounded-2xl bg-black/5 dark:bg-white/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
-              <component :is="feature.icon" :class="feature.color" :size="24" />
+            <div class="w-9 h-9 rounded-xl bg-slate-900/[0.06] dark:bg-white/[0.08] text-slate-800 dark:text-slate-200 flex items-center justify-center mb-3">
+              <component :is="feature.icon" :size="17" />
             </div>
-            <h3 class="text-xl font-bold mb-3 text-primary">{{ feature.title }}</h3>
-            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+            <h3 class="text-[15px] font-display font-semibold mb-1.5 text-primary">
+              {{ feature.title }}
+            </h3>
+            <p class="text-xs sm:text-[13px] text-secondary leading-relaxed">
               {{ feature.desc }}
             </p>
           </div>

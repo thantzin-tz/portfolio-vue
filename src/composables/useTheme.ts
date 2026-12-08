@@ -1,7 +1,7 @@
-import { ref, watch, onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
 
 export function useTheme() {
-  const isDark = ref(true);
+  const isDark = ref(false);
 
   const toggleTheme = () => {
     isDark.value = !isDark.value;
@@ -23,7 +23,6 @@ export function useTheme() {
     if (savedTheme) {
       isDark.value = savedTheme === 'dark';
     } else {
-      // Default to dark as requested
       isDark.value = false;
     }
     updateTheme();
@@ -31,6 +30,6 @@ export function useTheme() {
 
   return {
     isDark,
-    toggleTheme
+    toggleTheme,
   };
 }

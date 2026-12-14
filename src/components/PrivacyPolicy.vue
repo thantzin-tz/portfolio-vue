@@ -34,7 +34,7 @@ document.querySelector('meta[name="description"]')?.setAttribute(
       </section>
       <section>
         <h2>4. Advertising</h2>
-        <p>Future versions may show Google AdMob banner ads; this policy will be updated before ads are enabled, with consent where required by law.</p>
+        <p>Kanji Flashcard displays banner ads provided by Google AdMob. Google and its partners may process your device identifiers, IP address, and ad interaction data to serve and measure ads. The app requests your consent where required by law, including in the European Economic Area (EEA), the UK, Switzerland, and applicable US states. You can manage your choices in the app’s Ad privacy options.</p>
       </section>
       <section>
         <h2>5. Data retention and deletion</h2>

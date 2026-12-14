@@ -26,7 +26,7 @@ document.querySelector('meta[name="description"]')?.setAttribute(
       </section>
       <section>
         <h2>2. Information we collect</h2>
-        <p>We do not collect, transmit, sell, or share any personal information. No account, no sign-up, no analytics or tracking SDKs. Progress, review schedule, Weak list, settings and reminder preferences are stored only in the app's private storage on your device.</p>
+        <p>We do not collect personal information ourselves. No account or sign-up is required. The app’s only third-party SDK is Google AdMob, which displays banner ads as described in section 4. Progress, review schedule, Weak list, settings and reminder preferences are stored only in the app's private storage on your device.</p>
       </section>
       <section>
         <h2>3. Notifications</h2>

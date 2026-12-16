@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { inject } from 'vue';
-import { Github, Linkedin, Twitter, Instagram } from 'lucide-vue-next';
+import { Github, Linkedin, Twitter, Instagram, Facebook } from 'lucide-vue-next';
 
 const { t } = inject('i18n') as any;
 </script>
@@ -64,6 +64,15 @@ const { t } = inject('i18n') as any;
             aria-label="Instagram"
           >
             <Instagram :size="15" />
+          </a>
+          <a
+            href="https://www.facebook.com/thantzinlin.tz/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-2 rounded-xl text-secondary hover:text-primary hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.06] transition-colors"
+            aria-label="Facebook"
+          >
+            <Facebook :size="15" />
           </a>
         </div>
       </div>

@@ -69,10 +69,10 @@ const commands = computed<PaletteCommand[]>(() => {
       id: 'act-copy-email',
       group: 'actions',
       label: t('palette.copyEmail'),
-      subtitle: 'thantzinlin.dev@gmail.com',
+      subtitle: 'contact@thantzinlin.com',
       icon: Copy,
       run: async () => {
-        const email = 'thantzinlin.dev@gmail.com';
+        const email = 'contact@thantzinlin.com';
         const ok = await copyToClipboard(email);
         showToast(ok ? t('hero.emailCopied') : email);
       },

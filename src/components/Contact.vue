@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Mail, Send, MapPin, Phone, Copy } from 'lucide-vue-next';
+import { Mail, Send, MapPin, Copy } from 'lucide-vue-next';
 import { ref, inject } from 'vue';
 import { useToast } from '../composables/useToast';
 import { copyToClipboard } from '../utils/actions';
@@ -51,17 +51,17 @@ const handleSubmit = () => {
         <!-- Contact Cards -->
         <div class="lg:col-span-4 space-y-3">
           <div class="liquid-glass liquid-card-hover liquid-spotlight p-4 rounded-2xl flex items-center justify-between gap-3">
-            <a href="mailto:thantzinlin.dev@gmail.com" class="flex items-center gap-3.5 min-w-0">
+            <a href="mailto:contact@thantzinlin.com" class="flex items-center gap-3.5 min-w-0">
               <div class="w-10 h-10 rounded-xl bg-slate-900/[0.06] dark:bg-white/[0.08] text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
                 <Mail :size="17" />
               </div>
               <div class="min-w-0">
                 <div class="text-[10px] font-mono uppercase tracking-wider text-muted">{{ t('contact.emailLabel') }}</div>
-                <div class="text-sm font-medium text-primary truncate">thantzinlin.dev@gmail.com</div>
+                <div class="text-sm font-medium text-primary truncate">contact@thantzinlin.com</div>
               </div>
             </a>
             <button
-              @click="copyValue('thantzinlin.dev@gmail.com', t('contact.emailLabel'))"
+              @click="copyValue('contact@thantzinlin.com', t('contact.emailLabel'))"
               class="p-2 rounded-lg text-muted hover:text-primary hover:bg-white/60 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
               :title="t('contact.copyHint')"
             >
@@ -77,25 +77,6 @@ const handleSubmit = () => {
               <div class="text-[10px] font-mono uppercase tracking-wider text-muted">{{ t('contact.locationLabel') }}</div>
               <div class="text-sm font-medium text-primary">Tokyo, Japan</div>
             </div>
-          </div>
-
-          <div class="liquid-glass liquid-card-hover liquid-spotlight p-4 rounded-2xl flex items-center justify-between gap-3">
-            <a href="tel:+817015565647" class="flex items-center gap-3.5 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-slate-900/[0.06] dark:bg-white/[0.08] text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
-                <Phone :size="17" />
-              </div>
-              <div class="min-w-0">
-                <div class="text-[10px] font-mono uppercase tracking-wider text-muted">{{ t('contact.callLabel') }}</div>
-                <div class="text-sm font-medium text-primary">+81 070-1556-5647</div>
-              </div>
-            </a>
-            <button
-              @click="copyValue('+81 070-1556-5647', t('contact.callLabel'))"
-              class="p-2 rounded-lg text-muted hover:text-primary hover:bg-white/60 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
-              :title="t('contact.copyHint')"
-            >
-              <Copy :size="14" />
-            </button>
           </div>
         </div>
 

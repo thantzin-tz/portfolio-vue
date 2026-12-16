@@ -26,7 +26,7 @@ const updateTokyoClock = () => {
 };
 
 const copyEmail = async () => {
-  const email = 'thantzinlin.dev@gmail.com';
+  const email = 'contact@thantzinlin.com';
   const ok = await copyToClipboard(email);
   if (ok) {
     copied.value = true;

@@ -320,7 +320,6 @@ export const translations = {
       desc: 'Open to full-time software engineering roles in Tokyo and select technical collaborations.',
       emailLabel: 'Email',
       locationLabel: 'Location',
-      callLabel: 'Phone',
       copyHint: 'Copy',
       form: {
         name: 'Name',
@@ -365,7 +364,7 @@ export const translations = {
         skills:
           'His stack spans Vue.js, Node.js, TypeScript/JavaScript, C#, Java (Spring Boot), ASP.NET, PostgreSQL, SQL Server, MySQL, Docker, plus IAM & Security tools: Okta, Okta Workflows, Active Directory, Entra ID, CrowdStrike, Taegis ManagedXDR, and PowerShell.',
         contact:
-          'You can reach Thant Zin Lin at thantzinlin.dev@gmail.com, by phone at +81 070-1556-5647, or through the contact form on this page.',
+          'You can reach Thant Zin Lin at contact@thantzinlin.com or through the contact form on this page.',
         experience:
           'Thant Zin Lin is a Tokyo-based Full Stack Software Engineer with 5 years of experience delivering production systems across Japan and Myanmar, holding a BSc in Computer Science.',
         strengths:
@@ -676,7 +675,6 @@ export const translations = {
       desc: '東京での正社員ポジションや技術的なご相談など、お気軽にご連絡ください。',
       emailLabel: 'メール',
       locationLabel: '拠点',
-      callLabel: '電話',
       copyHint: 'コピー',
       form: {
         name: 'お名前',
@@ -721,7 +719,7 @@ export const translations = {
         skills:
           '技術スタックはVue.js、Node.js、C#、Java、PostgreSQL、SQL Server、MySQL、Dockerに加え、Okta、Okta Workflows、Active Directory、Entra ID、CrowdStrike、Taegis ManagedXDR、Windows 11、Office、Teams等に対応しています。',
         contact:
-          'thantzinlin.dev@gmail.com または +81 070-1556-5647、あるいはページ下部のお問い合わせフォームよりご連絡いただけます。',
+          'contact@thantzinlin.com またはページ下部のお問い合わせフォームよりご連絡いただけます。',
         experience:
           '東京を拠点に活動する実務経験5年のフルスタックソフトウェアエンジニアです。日本とミャンマーで業務Web・モバイルシステムの設計開発を担当してきました。',
         strengths:

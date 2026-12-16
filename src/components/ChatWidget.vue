@@ -26,7 +26,7 @@
       >
         <div
           v-if="isOpen"
-          class="absolute bottom-16 right-0 w-[350px] max-w-[calc(100vw-2rem)] h-[480px] liquid-modal rounded-3xl flex flex-col overflow-hidden"
+          class="absolute bottom-16 right-0 w-[350px] max-w-[calc(100vw-2rem)] h-[480px] liquid-nav rounded-3xl flex flex-col overflow-hidden"
         >
           <!-- Header -->
           <div class="px-5 py-3.5 border-b border-slate-900/[0.06] dark:border-white/10 flex items-center justify-between">

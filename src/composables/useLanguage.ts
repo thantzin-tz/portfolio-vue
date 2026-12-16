@@ -56,7 +56,7 @@ export const translations = {
         expLabel: 'Experience',
         expValue: '5 Years',
         eduLabel: 'Degree',
-        eduValue: 'BSc. CS',
+        eduValue: 'B.C.Sc',
         locLabel: 'Location',
         locValue: 'Tokyo, JP'
       },
@@ -346,7 +346,7 @@ export const translations = {
       shortcutHint: 'ESC to close · ↑↓ to select · ↵ to run'
     },
     chat: {
-      title: 'TZL Assistant',
+      title: 'Chat with TZL',
       status: 'Online',
       placeholder: 'Ask about experience, stack, or systems...',
       initial: "Hello! I'm Thant Zin Lin's portfolio assistant. Ask me about his enterprise projects, tech stack, or experience in Japan.",

@@ -30,6 +30,7 @@ const currentRole = {
     period: 'Present',
     role: 'Full Stack Developer',
     company: 'Software company · Tokyo, Japan',
+    summary: 'Web and cloud application development.',
     desc: 'I develop web and cloud applications across the frontend and backend. The company works in cloud communications, information security and real-time systems, including WebRTC.',
     tags: ['Web applications', 'Cloud applications'],
   },
@@ -37,6 +38,7 @@ const currentRole = {
     period: '現在',
     role: 'フルスタック開発エンジニア',
     company: '東京のソフトウェア企業',
+    summary: 'Web・クラウドアプリの開発。',
     desc: 'Web・クラウドアプリケーションのフロントエンドとバックエンドを開発しています。勤務先はクラウド通信、情報セキュリティ、WebRTCを含むリアルタイム通信システムを手がけています。',
     tags: ['Webアプリケーション', 'クラウドアプリケーション'],
   },
@@ -44,6 +46,7 @@ const currentRole = {
 
 export const translations = {
   en: {
+    details: 'Details',
     nav: {
       home: 'Home',
       about: 'Profile',
@@ -65,7 +68,7 @@ export const translations = {
       metrics: [
         { value: '5+ Yrs', label: 'Production Experience' },
         { value: '7+', label: 'Enterprise Systems' },
-        { value: 'JP / EN', label: 'Bilingual Teams' }
+        { value: 'JP / EN', label: 'Bilingual Teams', mobileLabel: 'Bilingual Teamwork' }
       ]
     },
     about: {
@@ -314,6 +317,7 @@ export const translations = {
           period: '2026/05 – 2026/07',
           role: 'System Engineer (SE) · Requirements & Basic Design',
           company: 'Japan · Manufacturing (Authentication Platform · 10-Person Team)',
+          summary: 'Identity platform migration from LDAP Manager to Okta.',
           desc: 'Led Requirements Definition and Basic Design for migrating LDAP Manager to an Okta-centered identity platform (SAP SuccessFactors provisioning, AD/Entra ID SSO, CrowdStrike MFA, Taegis ManagedXDR log monitoring). Delivered design specs, non-functional/operations design, verification evidence, and AD group push procedures.',
           tags: ['Okta', 'Okta Workflows', 'Active Directory', 'Entra ID', 'CrowdStrike', 'Taegis ManagedXDR', 'Windows 11']
         },
@@ -321,6 +325,7 @@ export const translations = {
           period: minCollaPeriod,
           role: 'Full Stack Developer',
           company: 'Japan · Min-Colla (Internal Collaboration System)',
+          summary: 'Frontend leadership and Docker setup.',
           desc: 'Led frontend development with Vue.js, Node.js, and PostgreSQL. Standardized Docker-based environments and elevated codebase quality.',
           tags: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker']
         },
@@ -328,6 +333,7 @@ export const translations = {
           period: '2025/04 – 2025/06',
           role: 'Full Stack Developer',
           company: 'Japan · Online Examination System',
+          summary: 'Web-based exam development.',
           desc: 'Developed a web-based examination system using Vue.js, Node.js, Express, and MySQL with a focus on reliability.',
           tags: ['Vue.js', 'Node.js', 'Express', 'MySQL']
         },
@@ -335,6 +341,7 @@ export const translations = {
           period: '2024/03 – 2025/02',
           role: 'Full Stack Developer',
           company: 'Myanmar · Production System',
+          summary: 'Android UI and SQL performance tuning.',
           desc: 'Designed and built Android client UIs with Xamarin.Android (C#) and optimized SQL Server queries for manufacturing workflows.',
           tags: ['C#', 'Xamarin.Android', 'SQL Server']
         },
@@ -342,6 +349,7 @@ export const translations = {
           period: '2022/04 – 2024/02',
           role: 'Programmer',
           company: 'Myanmar · Attendance & Payroll Systems',
+          summary: 'HR and payroll application development.',
           desc: 'Built enterprise HR management systems using Java Spring Boot, JavaScript, and PostgreSQL.',
           tags: ['Java', 'Spring Boot', 'JavaScript', 'PostgreSQL']
         }
@@ -419,6 +427,7 @@ export const translations = {
     }
   },
   jp: {
+    details: '詳細',
     nav: {
       home: 'ホーム',
       about: 'プロフィール',
@@ -689,6 +698,7 @@ export const translations = {
           period: '2026/05 – 2026/07',
           role: 'SE（要件定義・基本設計）',
           company: '日本 · 製造業（認証基盤システム · 10名体制）',
+          summary: 'LDAP ManagerからOktaへの移行設計。',
           desc: 'LDAP ManagerからOkta中心の次期認証・ユーザーID管理基盤への移行プロジェクトにて、要件定義（顧客レビュー対応・検証エビデンス取得・ADグループプッシュ手順書作成）および基本設計（システム/ライセンス/通信構成、非機能/運用保守・監視・ログ運用設計、検討課題一覧管理）を担当。',
           tags: ['Okta', 'Okta Workflows', 'Active Directory', 'Entra ID', 'CrowdStrike', 'Taegis ManagedXDR', 'Windows 11']
         },
@@ -696,6 +706,7 @@ export const translations = {
           period: minCollaPeriod,
           role: 'フルスタック開発エンジニア',
           company: '日本 · みんコラ（社内コラボレーションシステム）',
+          summary: 'フロントエンド開発の主導とDocker環境の構築。',
           desc: 'Vue.js、Node.js、PostgreSQLを用いたフロントエンド開発を主導しました。Docker環境の構築と品質改善を推進。',
           tags: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker']
         },
@@ -703,6 +714,7 @@ export const translations = {
           period: '2025/04 – 2025/06',
           role: 'フルスタック開発エンジニア',
           company: '日本 · オンライン試験システム',
+          summary: 'Web試験システムの設計・開発。',
           desc: 'Vue.js、Node.js、Express、MySQLを用いたWeb試験システムの設計・開発を担当。',
           tags: ['Vue.js', 'Node.js', 'Express', 'MySQL']
         },
@@ -710,6 +722,7 @@ export const translations = {
           period: '2024/03 – 2025/02',
           role: 'フルスタック開発エンジニア',
           company: 'ミャンマー · 生産管理システム',
+          summary: 'AndroidのUI開発とSQLの最適化。',
           desc: 'Xamarin.Android (C#) によるAndroidアプリのUI開発およびSQL Serverクエリの最適化を実施。',
           tags: ['C#', 'Xamarin.Android', 'SQL Server']
         },
@@ -717,6 +730,7 @@ export const translations = {
           period: '2022/04 – 2024/02',
           role: 'プログラマー',
           company: 'ミャンマー · 勤怠・給与管理システム',
+          summary: '人事・労務管理システムの開発。',
           desc: 'Java Spring Boot、JavaScript、PostgreSQLを用いた人事・労務管理システムを構築。',
           tags: ['Java', 'Spring Boot', 'JavaScript', 'PostgreSQL']
         }

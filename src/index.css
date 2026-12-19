@@ -165,6 +165,28 @@
     background-color: var(--glass-fill-hover);
   }
 
+  @media (width < 48rem) {
+    html:has(.mobile-backdrop) {
+      overflow: hidden;
+    }
+
+    .mobile-backdrop {
+      @apply bg-slate-950/30 dark:bg-black/50 backdrop-blur-sm;
+    }
+
+    .mobile-focus-enter-from,
+    .mobile-focus-leave-to {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .mobile-focus-enter-active,
+      .mobile-focus-leave-active {
+        transition: opacity 200ms ease-in-out;
+      }
+    }
+  }
+
   .liquid-modal {
     background-color: rgba(255, 255, 255, 0.92);
     -webkit-backdrop-filter: blur(32px) saturate(165%);

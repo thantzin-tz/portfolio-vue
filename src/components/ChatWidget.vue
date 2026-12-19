@@ -1,6 +1,15 @@
 <template>
   <teleport to="body">
     <div class="fixed bottom-6 right-6 transform-none" style="z-index: 2147483644;">
+      <Transition name="mobile-focus">
+        <div
+          v-if="isOpen"
+          class="mobile-backdrop fixed inset-0 md:hidden"
+          aria-hidden="true"
+          @click="closeChat"
+        />
+      </Transition>
+
       <!-- Liquid Glass Floating Toggle -->
       <button
         @click="handleToggle"
@@ -18,10 +27,10 @@
 
       <!-- Liquid Glass Chat Panel -->
       <Transition
-        enter-active-class="transition duration-250 ease-out"
+        enter-active-class="max-md:motion-reduce:transition-none transition duration-250 ease-out"
         enter-from-class="opacity-0 translate-y-4 scale-95"
         enter-to-class="opacity-100 translate-y-0 scale-100"
-        leave-active-class="transition duration-150 ease-in"
+        leave-active-class="max-md:motion-reduce:transition-none transition duration-150 ease-in"
         leave-from-class="opacity-100 translate-y-0 scale-100"
         leave-to-class="opacity-0 translate-y-4 scale-95"
       >
@@ -156,7 +165,7 @@ interface Message {
   timestamp: Date;
 }
 
-const { isOpen, toggleChat } = useChat();
+const { isOpen, toggleChat, closeChat } = useChat();
 const input = ref('');
 const messages = ref<Message[]>([]);
 const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');

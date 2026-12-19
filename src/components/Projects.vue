@@ -16,6 +16,8 @@ import {
   Database,
 } from 'lucide-vue-next';
 import { translations, type SystemProject, type ProjectCategory } from '../composables/useLanguage';
+import { useMediaQuery } from '@vueuse/core';
+import CardDetails from './CardDetails.vue';
 import { useSelectedProject } from '../composables/useSelectedProject';
 
 const i18nContext = inject('i18n') as any;
@@ -23,6 +25,7 @@ const { t, lang } = i18nContext;
 
 const { selectedProjectId, openProjectModal, closeProjectModal } = useSelectedProject();
 
+const isMobile = useMediaQuery('(width < 48rem)');
 const activeCategory = ref<ProjectCategory>('all');
 const categories: ProjectCategory[] = ['all', 'japan', 'enterprise', 'automation'];
 
@@ -80,7 +83,7 @@ onUnmounted(() => {
         </div>
 
         <div class="flex flex-wrap items-center gap-3 justify-between lg:justify-end">
-          <div class="liquid-pill p-1 rounded-xl flex items-center gap-1">
+          <div class="liquid-pill p-1 rounded-xl flex max-md:flex-wrap items-center gap-1">
             <button
               v-for="cat in categories"
               :key="cat"
@@ -114,10 +117,10 @@ onUnmounted(() => {
           v-for="project in filteredProjects"
           :key="project.id"
           @click="openProjectModal(project.id)"
-          role="button"
-          tabindex="0"
-          @keydown.enter="openProjectModal(project.id)"
-          @keydown.space.prevent="openProjectModal(project.id)"
+          :role="isMobile ? undefined : 'button'"
+          :tabindex="isMobile ? undefined : 0"
+          @keydown.enter.self="openProjectModal(project.id)"
+          @keydown.space.self.prevent="openProjectModal(project.id)"
           class="group liquid-glass liquid-card-hover liquid-spotlight rounded-2xl p-5 flex flex-col justify-between cursor-pointer text-left"
         >
           <div>
@@ -126,7 +129,7 @@ onUnmounted(() => {
                 <div class="w-8 h-8 rounded-xl bg-slate-900/[0.06] dark:bg-white/[0.08] text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
                   <component :is="iconMap[project.icon]" :size="15" />
                 </div>
-                <span class="text-[11px] font-mono text-muted truncate">
+                <span class="text-[11px] font-mono text-muted max-md:wrap-anywhere md:truncate">
                   {{ project.domain }}
                 </span>
               </div>
@@ -136,18 +139,23 @@ onUnmounted(() => {
             </div>
 
             <h3 class="text-[15px] sm:text-base font-display font-semibold text-primary leading-snug mb-1.5">
-              {{ project.title }}
+              <button v-if="isMobile" type="button" class="text-left cursor-pointer">
+                {{ project.title }}
+              </button>
+              <template v-else>{{ project.title }}</template>
             </h3>
-            <p class="text-xs sm:text-[13px] text-secondary leading-relaxed mb-3">
+            <p class="text-xs sm:text-[13px] text-secondary leading-relaxed md:mb-3">
               {{ project.desc }}
             </p>
 
-            <div class="text-xs text-secondary bg-white/50 dark:bg-white/[0.03] border border-slate-900/[0.05] dark:border-white/[0.06] rounded-xl px-3 py-2 mb-4 leading-relaxed">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-primary font-semibold mr-1.5">
-                {{ t('projects.impactLabel') }}:
-              </span>
-              {{ project.impact }}
-            </div>
+            <CardDetails>
+              <div class="text-xs text-secondary bg-white/50 dark:bg-white/[0.03] border border-slate-900/[0.05] dark:border-white/[0.06] rounded-xl px-3 py-2 mb-4 leading-relaxed">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-primary font-semibold mr-1.5">
+                  {{ t('projects.impactLabel') }}:
+                </span>
+                {{ project.impact }}
+              </div>
+            </CardDetails>
           </div>
 
           <div class="pt-3 border-t border-slate-900/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-2">

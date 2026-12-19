@@ -6,7 +6,7 @@ const { t } = inject('i18n') as any;
 </script>
 
 <template>
-  <footer class="py-6 relative z-10 px-4 sm:px-6">
+  <footer class="py-6 max-md:pb-12 relative z-10 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto">
       <div class="liquid-nav rounded-2xl px-3.5 sm:px-4 py-2.5 flex flex-col lg:flex-row items-center justify-between gap-3">
         <!-- Brand & Rights -->
@@ -20,7 +20,7 @@ const { t } = inject('i18n') as any;
         </div>
 
         <!-- Center Pill Links (Matching Menu Bar) -->
-        <div class="flex flex-wrap justify-center items-center gap-1 bg-slate-900/[0.03] dark:bg-white/[0.03] p-1 rounded-xl border border-slate-900/[0.05] dark:border-white/[0.06]">
+        <div class="flex flex-wrap max-md:max-w-full max-md:[&>a]:whitespace-nowrap max-md:[&>a]:px-2 justify-center items-center gap-1 bg-slate-900/[0.03] dark:bg-white/[0.03] p-1 rounded-xl border border-slate-900/[0.05] dark:border-white/[0.06]">
           <a href="/#about" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.about') }}</a>
           <a href="/#projects" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.projects') }}</a>
           <a href="/#skills" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.skills') }}</a>

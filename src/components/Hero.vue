@@ -61,32 +61,32 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="relative pt-24 pb-12 md:pt-28 md:pb-16 overflow-hidden">
+  <section class="relative pt-20 pb-5 md:pt-28 md:pb-16 overflow-hidden">
     <div class="max-w-6xl mx-auto px-5 sm:px-6 relative z-10">
-      <div class="liquid-glass liquid-spotlight rounded-3xl p-6 sm:p-9 lg:p-11">
-        <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-8 lg:gap-12">
-          <div class="flex-1 text-center md:text-left max-w-2xl">
-            <div class="hero-stagger inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill mb-5">
+      <div class="liquid-glass liquid-spotlight rounded-3xl p-4 md:p-9 lg:p-11">
+        <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-3 md:gap-8 lg:gap-12">
+          <div class="flex-1 text-center md:text-left max-w-full md:max-w-2xl">
+            <div class="hero-stagger inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill mb-3 md:mb-5">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
               <span class="text-xs font-medium text-secondary">{{ t('hero.badge') }}</span>
             </div>
 
-            <p class="hero-stagger section-kicker mb-2">
+            <p class="hero-stagger section-kicker mb-1 md:mb-2">
               00 // {{ t('hero.role') }}
             </p>
 
-            <h1 class="hero-stagger text-4xl sm:text-5xl lg:text-[3.4rem] font-display font-bold tracking-tight leading-[1.08] mb-4 text-primary">
+            <h1 class="hero-stagger text-4xl sm:text-5xl lg:text-[3.4rem] font-display font-bold tracking-tight leading-[1.08] mb-2 md:mb-4 text-primary">
               {{ t('hero.title1') }}
             </h1>
 
-            <div class="hero-stagger text-sm sm:text-base text-secondary leading-relaxed mb-7">
+            <div class="hero-stagger text-sm sm:text-base text-secondary leading-relaxed mb-4 md:mb-7">
               <TypedText :text="t('hero.desc')" :speed="16" :delay="260" />
             </div>
 
-            <div class="hero-stagger flex flex-wrap items-center justify-center md:justify-start gap-2.5 mb-7">
+            <div class="hero-stagger flex flex-wrap items-center justify-center md:justify-start gap-2 md:gap-2.5 mb-4 md:mb-7">
               <a
                 href="#projects"
-                class="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors shadow-sm"
+                class="group inline-flex items-center gap-2 px-3 md:px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-sm font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors shadow-sm"
               >
                 <span>{{ t('hero.ctaPrimary') }}</span>
                 <ArrowRight :size="15" class="group-hover:translate-x-0.5 transition-transform" />
@@ -94,7 +94,7 @@ onUnmounted(() => {
 
               <button
                 @click="downloadCV"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl liquid-pill text-sm font-semibold text-primary cursor-pointer"
+                class="inline-flex items-center gap-2 px-3 md:px-4 py-2.5 rounded-xl liquid-pill text-sm font-semibold text-primary cursor-pointer"
               >
                 <Download :size="15" />
                 <span>{{ t('hero.ctaSecondary') }}</span>
@@ -114,16 +114,22 @@ onUnmounted(() => {
               <div
                 v-for="m in t('hero.metrics')"
                 :key="m.label"
-                class="px-3.5 py-2.5 text-center md:text-left"
+                class="px-1 md:px-3.5 py-2.5 text-center md:text-left"
               >
                 <div class="text-sm sm:text-base font-display font-bold text-primary">{{ m.value }}</div>
-                <div class="text-[10px] font-mono text-muted truncate">{{ m.label }}</div>
+                <div class="text-[10px] font-mono text-muted max-md:wrap-anywhere md:truncate">
+                  <template v-if="m.mobileLabel">
+                    <span class="md:hidden">{{ m.mobileLabel }}</span>
+                    <span class="hidden md:inline">{{ m.label }}</span>
+                  </template>
+                  <template v-else>{{ m.label }}</template>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="hero-stagger shrink-0 flex flex-col items-center gap-3">
-            <div class="w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 p-1.5">
+          <div class="hero-stagger shrink-0 flex flex-col items-center gap-1 md:gap-3 max-md:max-w-full">
+            <div class="w-32 h-32 md:w-52 md:h-52 lg:w-60 lg:h-60 p-1.5">
               <div class="w-full h-full rounded-2xl liquid-glass p-[3px] shadow-sm dark:shadow-black/20">
                 <img
                   src="/images/tzl-photo.png"
@@ -134,7 +140,7 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 max-md:flex-wrap max-md:justify-center">
               <div class="liquid-pill px-3 py-1.5 rounded-full flex items-center gap-1.5 text-[11px] font-mono text-secondary">
                 <Clock :size="12" class="text-slate-700 dark:text-slate-300" />
                 <span>{{ t('hero.location') }} {{ tokyoTime }}</span>

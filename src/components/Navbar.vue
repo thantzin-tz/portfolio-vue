@@ -178,19 +178,28 @@ const closeMobileMenu = () => {
       </div>
     </nav>
     <VisitorCounter />
+  </header>
 
-    <!-- Mobile Menu -->
+  <Teleport to="body">
+    <Transition name="mobile-focus">
+      <div
+        v-if="isMobileMenuOpen"
+        class="mobile-backdrop fixed inset-0 z-[2147483645] md:hidden"
+        aria-hidden="true"
+        @click="closeMobileMenu"
+      />
+    </Transition>
     <Transition
-      enter-active-class="transition duration-200 ease-out"
+      enter-active-class="motion-reduce:transition-none transition duration-200 ease-out"
       enter-from-class="opacity-0 -translate-y-2 scale-98"
       enter-to-class="opacity-100 translate-y-0 scale-100"
-      leave-active-class="transition duration-150 ease-in"
+      leave-active-class="motion-reduce:transition-none transition duration-150 ease-in"
       leave-from-class="opacity-100 translate-y-0 scale-100"
       leave-to-class="opacity-0 -translate-y-2 scale-98"
     >
       <div
         v-if="isMobileMenuOpen"
-        class="col-span-full mt-2 pointer-events-auto liquid-modal rounded-2xl overflow-hidden md:hidden"
+        class="fixed top-18 inset-x-4 sm:inset-x-6 z-[2147483645] max-h-[calc(100dvh-5rem)] overflow-y-auto liquid-modal rounded-2xl md:hidden"
       >
         <div class="flex flex-col p-3 gap-0.5">
           <a
@@ -235,5 +244,5 @@ const closeMobileMenu = () => {
         </div>
       </div>
     </Transition>
-  </header>
+  </Teleport>
 </template>

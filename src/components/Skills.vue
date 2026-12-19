@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { inject, computed, ref } from 'vue';
+import CardDetails from './CardDetails.vue';
 import { translations } from '../composables/useLanguage';
 
 const i18nContext = inject('i18n') as any;
@@ -82,7 +83,7 @@ const isExperienceHighlighted = (tags: string[]) => {
 <template>
   <section class="py-12 md:py-16">
     <div class="max-w-6xl mx-auto px-5 sm:px-6">
-      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="grid max-md:grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <!-- Interactive Technical Stack -->
         <div class="lg:col-span-5">
           <span class="section-kicker mb-2">03 // {{ t('skills.badge') }}</span>
@@ -107,7 +108,7 @@ const isExperienceHighlighted = (tags: string[]) => {
                   v-for="skill in category.skills"
                   :key="skill.label"
                   @click="toggleSkill(skill.label)"
-                  class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border"
+                  class="max-md:max-w-full max-md:wrap-anywhere px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border"
                   :class="
                     selectedSkill === skill.label
                       ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-transparent shadow-sm'
@@ -176,9 +177,11 @@ const isExperienceHighlighted = (tags: string[]) => {
                     {{ item.period }}
                   </span>
                 </div>
-                <p class="text-xs sm:text-[13px] text-secondary leading-relaxed mb-2.5">
-                  {{ item.desc }}
-                </p>
+                <CardDetails :summary="item.summary">
+                  <p class="text-xs sm:text-[13px] text-secondary leading-relaxed mb-2.5">
+                    {{ item.desc }}
+                  </p>
+                </CardDetails>
                 <div class="flex flex-wrap gap-1.5">
                   <span
                     v-for="tag in item.tags"

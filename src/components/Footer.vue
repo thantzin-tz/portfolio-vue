@@ -8,10 +8,10 @@ const { t } = inject('i18n') as any;
 <template>
   <footer class="py-6 relative z-10 px-4 sm:px-6">
     <div class="max-w-6xl mx-auto">
-      <div class="liquid-nav rounded-2xl px-3.5 sm:px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="liquid-nav rounded-2xl px-3.5 sm:px-4 py-2.5 flex flex-col lg:flex-row items-center justify-between gap-3">
         <!-- Brand & Rights -->
         <div class="flex items-center gap-2.5">
-          <a href="#home" class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center font-display font-bold text-xs tracking-wider transition-transform duration-200 hover:scale-105">
+          <a href="/#home" class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center font-display font-bold text-xs tracking-wider transition-transform duration-200 hover:scale-105">
             TZL
           </a>
           <p class="text-xs text-muted">
@@ -20,11 +20,12 @@ const { t } = inject('i18n') as any;
         </div>
 
         <!-- Center Pill Links (Matching Menu Bar) -->
-        <div class="flex items-center gap-1 bg-slate-900/[0.03] dark:bg-white/[0.03] p-1 rounded-xl border border-slate-900/[0.05] dark:border-white/[0.06]">
-          <a href="#about" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.about') }}</a>
-          <a href="#projects" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.projects') }}</a>
-          <a href="#skills" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.skills') }}</a>
-          <a href="#contact" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.contact') }}</a>
+        <div class="flex flex-wrap justify-center items-center gap-1 bg-slate-900/[0.03] dark:bg-white/[0.03] p-1 rounded-xl border border-slate-900/[0.05] dark:border-white/[0.06]">
+          <a href="/#about" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.about') }}</a>
+          <a href="/#projects" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.projects') }}</a>
+          <a href="/#skills" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.skills') }}</a>
+          <a href="/#contact" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.contact') }}</a>
+          <a href="/products" class="px-2.5 py-1 rounded-lg text-xs font-medium text-secondary hover:text-primary hover:bg-white/40 dark:hover:bg-white/10 transition-all">{{ t('nav.products') }}</a>
         </div>
 
         <!-- Social Icons (Matching Menu Bar Controls) -->

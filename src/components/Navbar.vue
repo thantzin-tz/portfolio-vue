@@ -8,7 +8,8 @@ const { isDark, toggleTheme } = inject('theme') as any;
 const { lang, t, toggleLanguage } = inject('i18n') as any;
 const { openPalette } = useCommandPalette();
 
-const activeSection = ref('home');
+const props = defineProps<{ productsPage?: boolean }>();
+const activeSection = ref(props.productsPage ? 'products' : 'home');
 const isMobileMenuOpen = ref(false);
 
 const navLinks = [
@@ -17,11 +18,16 @@ const navLinks = [
   { id: 'projects', name: 'nav.projects', href: '#projects' },
   { id: 'skills', name: 'nav.skills', href: '#skills' },
   { id: 'contact', name: 'nav.contact', href: '#contact' },
-];
+  { id: 'products', name: 'nav.products', href: '/products' },
+].map(link => ({
+  ...link,
+  href: props.productsPage && link.href.startsWith('#') ? '/' + link.href : link.href,
+}));
 
 let observer: IntersectionObserver | null = null;
 
 onMounted(() => {
+  if (props.productsPage) return;
   const sections = navLinks
     .map((l) => document.getElementById(l.id))
     .filter(Boolean) as HTMLElement[];
@@ -54,14 +60,15 @@ const closeMobileMenu = () => {
 </script>
 
 <template>
-  <header class="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none max-w-[75rem] mx-auto grid grid-cols-[minmax(0,1fr)_auto]">
-    <nav class="has-[+_.visitor-count]:@container pointer-events-auto liquid-nav rounded-2xl px-3.5 sm:px-4 h-13 flex items-center justify-between">
+  <!-- Reserve the counter’s 52px square and 8px gap even while it is hidden. -->
+  <header class="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none max-w-[75rem] mx-auto grid grid-cols-[minmax(0,1fr)_3.75rem]">
+    <nav class="@container pointer-events-auto liquid-nav rounded-2xl px-3.5 sm:px-4 h-13 flex items-center justify-between">
       <!-- Brand -->
-      <a href="#home" class="group flex items-center gap-2.5">
+      <a href="/#home" class="group flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center font-display font-bold text-xs tracking-wider transition-transform duration-200 group-hover:scale-105">
           TZL
         </div>
-        <span class="hidden sm:inline md:@max-[52rem]:hidden font-display font-semibold text-sm tracking-tight text-primary">
+        <span class="hidden sm:inline md:@max-[59rem]:hidden font-display font-semibold text-sm tracking-tight text-primary">
           Thant Zin Lin
         </span>
       </a>
@@ -72,7 +79,8 @@ const closeMobileMenu = () => {
           v-for="link in navLinks"
           :key="link.name"
           :href="link.href"
-          class="px-3 @max-[52rem]:px-1.5 @max-[42rem]:px-0.5 py-1 rounded-lg text-[13px] font-medium transition"
+          :aria-current="link.id === activeSection ? 'location' : undefined"
+          class="shrink-0 whitespace-nowrap px-3 @max-[59rem]:px-1.5 @max-[46rem]:px-0.5 py-1 rounded-lg text-[13px] font-medium transition"
           :class="
             activeSection === link.id
               ? 'bg-white/45 dark:bg-white/10 text-primary shadow-xs backdrop-blur-sm'
@@ -83,15 +91,17 @@ const closeMobileMenu = () => {
         </a>
       </div>
 
-      <!-- Desktop Right Controls -->
-      <div class="hidden md:flex items-center gap-1.5 @max-[42rem]:gap-0">
+      <!-- Keep the palette slot on Products so the navigation links stay in place. -->
+      <div class="hidden md:flex items-center gap-1.5 @max-[46rem]:gap-0">
         <button
+          :class="{ invisible: productsPage }"
+          :disabled="productsPage"
           @click="openPalette"
           class="px-2.5 py-1.5 rounded-xl bg-slate-900/[0.04] dark:bg-white/[0.05] hover:bg-slate-900/[0.08] dark:hover:bg-white/[0.1] border border-slate-900/[0.06] dark:border-white/[0.08] text-secondary hover:text-primary transition-colors flex items-center gap-2 text-xs cursor-pointer"
           title="Command Palette (⌘K)"
         >
           <Search :size="13" />
-          <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/40 dark:bg-white/10 text-muted">⌘K</span>
+          <span class="@max-[46rem]:hidden font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/40 dark:bg-white/10 text-muted">⌘K</span>
         </button>
 
         <button
@@ -135,6 +145,8 @@ const closeMobileMenu = () => {
       <!-- Mobile Controls -->
       <div class="flex items-center gap-1 md:hidden @max-[14rem]:gap-0 @max-[14rem]:[&>button]:px-1.5">
         <button
+          :class="{ invisible: productsPage }"
+          :disabled="productsPage"
           @click="openPalette"
           class="p-2 rounded-xl text-secondary hover:text-primary cursor-pointer"
           aria-label="Quick Menu"
@@ -185,6 +197,7 @@ const closeMobileMenu = () => {
             v-for="link in navLinks"
             :key="link.name"
             :href="link.href"
+            :aria-current="link.id === activeSection ? 'location' : undefined"
             @click="closeMobileMenu"
             class="px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors"
             :class="

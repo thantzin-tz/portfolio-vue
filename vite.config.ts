@@ -1,15 +1,27 @@
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import path from 'path';
-import {defineConfig, loadEnv} from 'vite';
+import { defineConfig, loadEnv, type PreviewServer, type ViteDevServer } from 'vite';
+
+// Match the Vercel rewrite for trailing slashes in local development and preview.
+function productsRoute(server: ViteDevServer | PreviewServer) {
+  server.middlewares.use((req, _res, next) => {
+    req.url = req.url?.replace(/^\/products\/(?=\?|$)/, '/products.html');
+    next();
+  });
+}
 
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
-    plugins: [vue(), tailwindcss()],
+    plugins: [
+      vue(),
+      tailwindcss(),
+      { name: 'products-route', configureServer: productsRoute, configurePreviewServer: productsRoute },
+    ],
     build: {
       rollupOptions: {
-        input: ['index.html', 'privacy.html'],
+        input: ['index.html', 'privacy.html', 'products.html'],
       },
     },
     define: {

@@ -26,7 +26,7 @@
       >
         <div
           v-if="isOpen"
-          class="absolute bottom-16 right-0 w-[350px] max-w-[calc(100vw-2rem)] h-[480px] liquid-nav rounded-3xl flex flex-col overflow-hidden"
+          class="absolute bottom-16 right-0 w-[350px] max-w-[calc(100vw-2rem)] h-[480px] max-h-[calc(100dvh-6rem)] liquid-nav rounded-3xl flex flex-col overflow-hidden"
         >
           <!-- Header -->
           <div class="px-5 py-3.5 border-b border-slate-900/[0.06] dark:border-white/10 flex items-center justify-between">
@@ -54,7 +54,7 @@
           <!-- Messages -->
           <div
             ref="scrollContainer"
-            class="flex-1 overflow-y-auto p-4 space-y-3 scroll-smooth"
+            class="min-h-0 flex-1 overflow-y-auto p-4 space-y-3 scroll-smooth"
           >
             <div
               v-for="msg in messages"
@@ -70,7 +70,10 @@
                     : 'bg-white/75 dark:bg-white/[0.07] border border-slate-900/[0.06] dark:border-white/[0.08] text-primary rounded-tl-none'
                 ]"
               >
-                {{ msg.text }}
+                <template v-if="msg.sender === 'ai' && msg.text.endsWith('/products')">
+                  {{ msg.text.slice(0, -'/products'.length) }} <a href="/products" class="underline">/products</a>
+                </template>
+                <template v-else>{{ msg.text }}</template>
               </div>
               <span class="text-[10px] font-mono text-muted mt-1 px-1">
                 {{ msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }}
@@ -89,19 +92,28 @@
           </div>
 
           <!-- Quick Prompts -->
-          <div class="px-4 py-2 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-slate-900/[0.05] dark:border-white/[0.06]">
+          <div
+            class="suggestions shrink-0 px-3 py-2 flex flex-nowrap gap-1.5 overflow-x-auto select-none border-t border-slate-900/[0.05] dark:border-white/[0.06]"
+            @pointerdown="startDrag"
+            @pointermove="dragSuggestions"
+            @pointerup="drag = null"
+            @pointercancel="drag = null"
+            @pointerleave="drag = null"
+            @click.capture="preventDragClick"
+          >
             <button
-              v-for="q in predefinedQuestions"
-              :key="q"
-              @click="sendMessage(q)"
-              class="whitespace-nowrap px-2.5 py-1 rounded-lg bg-white/60 dark:bg-white/[0.06] border border-slate-900/[0.07] dark:border-white/10 text-[11px] font-medium text-secondary hover:text-primary transition-colors cursor-pointer"
+              v-for="(q, topic) in chatContent.questions"
+              :key="topic"
+              type="button"
+              @click="sendMessage(q, chatContent.fallbackResponses[topic])"
+              class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg bg-white/60 dark:bg-white/[0.06] border border-slate-900/[0.07] dark:border-white/10 text-[11px] font-medium text-secondary hover:text-primary transition-colors cursor-pointer"
             >
               {{ q }}
             </button>
           </div>
 
           <!-- Input -->
-          <div class="p-3 border-t border-slate-900/[0.06] dark:border-white/10">
+          <div class="shrink-0 p-3 border-t border-slate-900/[0.06] dark:border-white/10">
             <form @submit.prevent="sendMessage(input)" class="relative">
               <input
                 v-model="input"
@@ -147,6 +159,30 @@ const messages = ref<Message[]>([]);
 const isTyping = ref(false);
 const scrollContainer = ref<HTMLElement | null>(null);
 
+// Touch and trackpad scrolling are native. Only mouse drags need handling.
+let drag: { x: number; left: number } | null = null;
+let dragged = false;
+
+function startDrag(event: PointerEvent) {
+  dragged = false;
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  drag = { x: event.clientX, left: (event.currentTarget as HTMLElement).scrollLeft };
+}
+
+function dragSuggestions(event: PointerEvent) {
+  if (!drag || !event.buttons) return;
+  const distance = event.clientX - drag.x;
+  if (!dragged && Math.abs(distance) < 5) return;
+  const row = event.currentTarget as HTMLElement;
+  if (!dragged) row.setPointerCapture(event.pointerId);
+  dragged = true;
+  row.scrollLeft = drag.left - distance;
+}
+
+function preventDragClick(event: MouseEvent) {
+  if (dragged && event.detail > 0) event.stopPropagation();
+}
+
 const scrollToBottom = async () => {
   await nextTick();
   if (scrollContainer.value) {
@@ -154,33 +190,58 @@ const scrollToBottom = async () => {
   }
 };
 
-const predefinedQuestions = computed(() => t('chat.questions'));
+const chatContent = computed(() => translations[lang.value as 'en' | 'jp'].chat);
 
 const getSystemInstruction = () => {
   const currentLang = lang.value as 'en' | 'jp';
-  return translations[currentLang].chat.systemInstruction;
+  const { chat, projects, skills, about } = translations[currentLang];
+  const answers = chat.fallbackResponses;
+  return [
+    chat.systemInstruction,
+    'Use only the facts below. If a fact is missing or disputed, say it is unconfirmed. Never invent employers, dates, achievements, features, ratings or download counts.',
+    'For attendance and payroll, the project and timeline give different role titles. Describe the work without asserting a title.',
+    'Never name, guess or confirm the current employer or its clients. Use only the general description below. Company focus areas do not establish personal WebRTC or security project experience.',
+    'The timeline is newest first. Min-Colla ended before the Okta project. The current role’s start date is unspecified. Keep answers short.',
+    answers.overview, answers.current, answers.okta,
+    answers.experience, about.stats.eduValue, answers.strengths, answers.contact,
+    answers.skills, 'Other tools: Git, VS Code, Eclipse, Microsoft Teams, Office.',
+    ...projects.items.map(p => [p.title, p.period, p.desc, p.impact, p.stack.join(', ')].join(' | ')),
+    ...skills.experience.map(e => [e.period, e.company, e.role, e.desc, e.tags.join(', ')].join(' | ')),
+    'For app questions, use these facts and end with the literal path /products without punctuation or Markdown. The app is not publicly available yet.',
+    answers.app,
+  ].join('\n');
 };
 
 const getAIResponse = async (userText: string): Promise<string> => {
   const apiKey = process.env.GEMINI_API_KEY;
+  const text = userText.trim().toLowerCase();
+  const answers = chatContent.value.fallbackResponses;
+
+  if (/^tell me about yourself[.!?]?$|^自己紹介(をお願いします|してください)?[。！？]?$/.test(text)) {
+    return answers.overview;
+  }
+
+  // Use the approved description for employer questions, even when Gemini is available.
+  if (/employer|company|where (do you|does he|does thant) work|勤務先|会社名|どこで働|どの会社/.test(text)) {
+    return answers.current;
+  }
+
+  const localAnswer = () => {
+    if (/kanji|flash\s*cards?|jlpt|flutter|google play|漢字|フラッシュカード/.test(text)) return answers.app;
+    if (/min[- ]?colla|みんコラ/.test(text)) return answers.experience;
+    if (/okta|requirements definition|basic design|要件定義|基本設計/.test(text)) return answers.okta;
+    if (/current|latest|do now|working on|webrtc|cloud|現在|今の|今は|最新|現職|クラウド|今何|今どんな/.test(text)) return answers.current;
+    if (/\b(apps?|mobile applications?|products?)\b|アプリ|プロダクト/.test(text)) return answers.app;
+    if (/project|system|システム|実績/.test(text)) return answers.projects;
+    if (/tech|stack|skill|技術|スタック/.test(text)) return answers.skills;
+    if (/contact|連絡|問い合わせ/.test(text)) return answers.contact;
+    if (/strength|strong|強み/.test(text)) return answers.strengths;
+    if (/experience|summarize|about|career|work history|経歴|要約|職歴|経験/.test(text)) return answers.experience;
+    return answers.default;
+  };
 
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    const text = userText.toLowerCase();
-    const currentLangValue = lang.value as 'en' | 'jp';
-    const fallbackResponses = translations[currentLangValue].chat.fallbackResponses;
-
-    if (text.includes('project') || text.includes('system') || text.includes('システム') || text.includes('実績')) {
-      return fallbackResponses.projects;
-    } else if (text.includes('tech') || text.includes('stack') || text.includes('skill') || text.includes('技術') || text.includes('スタック')) {
-      return fallbackResponses.skills;
-    } else if (text.includes('contact') || text.includes('連絡') || text.includes('問い合わせ')) {
-      return fallbackResponses.contact;
-    } else if (text.includes('strength') || text.includes('strong') || text.includes('強み')) {
-      return fallbackResponses.strengths;
-    } else if (text.includes('experience') || text.includes('summarize') || text.includes('about') || text.includes('経歴') || text.includes('要約')) {
-      return fallbackResponses.experience || fallbackResponses.about;
-    }
-    return fallbackResponses.default;
+    return localAnswer();
   }
 
   try {
@@ -192,14 +253,14 @@ const getAIResponse = async (userText: string): Promise<string> => {
         systemInstruction: getSystemInstruction(),
       },
     });
-    return response.text || "I'm sorry, I couldn't process that. Please try again or reach out via the contact form.";
+    return response.text?.trim() || localAnswer();
   } catch (error) {
     console.error('Gemini API Error:', error);
-    return "I'm having trouble connecting right now. Please try again shortly or use the contact form.";
+    return localAnswer();
   }
 };
 
-const sendMessage = async (text: string) => {
+const sendMessage = async (text: string, quickReply?: string) => {
   if (!text.trim()) return;
 
   messages.value.push({
@@ -209,11 +270,11 @@ const sendMessage = async (text: string) => {
     timestamp: new Date(),
   });
 
-  input.value = '';
+  if (!quickReply) input.value = '';
   scrollToBottom();
 
   isTyping.value = true;
-  const aiResponse = await getAIResponse(text);
+  const aiResponse = quickReply ?? await getAIResponse(text);
   isTyping.value = false;
 
   messages.value.push({
@@ -261,11 +322,6 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+.suggestions { scrollbar-width: none; }
+.suggestions::-webkit-scrollbar { display: none; }
 </style>

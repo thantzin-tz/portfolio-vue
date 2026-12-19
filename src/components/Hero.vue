@@ -123,12 +123,12 @@ onUnmounted(() => {
           </div>
 
           <div class="hero-stagger shrink-0 flex flex-col items-center gap-3">
-            <div class="w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 rounded-2xl liquid-glass p-2 shadow-md">
-              <div class="w-full h-full rounded-xl overflow-hidden border border-slate-900/[0.06] dark:border-white/[0.08]">
+            <div class="w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 p-1.5">
+              <div class="w-full h-full rounded-2xl liquid-glass p-[3px] shadow-sm dark:shadow-black/20">
                 <img
                   src="/images/tzl-photo.png"
                   alt="Thant Zin Lin"
-                  class="w-full h-full object-cover"
+                  class="w-full h-full rounded-xl object-cover"
                   referrerPolicy="no-referrer"
                 />
               </div>

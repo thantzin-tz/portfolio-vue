@@ -11,6 +11,9 @@
 @layer base {
   html {
     @apply scroll-smooth antialiased;
+    scrollbar-gutter: stable;
+    /* Keep the fixed header's viewport identical even on short pages. */
+    overflow-y: scroll;
     font-family: var(--font-sans);
   }
 

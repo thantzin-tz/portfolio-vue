@@ -14,14 +14,33 @@ export interface SystemProject {
   impact: string;
   stack: string[];
   icon: 'layers' | 'shield' | 'factory' | 'wallet' | 'cpu' | 'globe';
-  architecture: {
+  architecture?: {
     client: string;
     server: string;
     data: string;
   };
-  highlights: string[];
-  challenge: string;
+  highlights?: string[];
+  challenge?: string;
 }
+
+const minCollaPeriod = '2025/07 – 2026/04';
+
+const currentRole = {
+  en: {
+    period: 'Present',
+    role: 'Full Stack Developer',
+    company: 'Software company · Tokyo, Japan',
+    desc: 'I develop web and cloud applications across the frontend and backend. The company works in cloud communications, information security and real-time systems, including WebRTC.',
+    tags: ['Web applications', 'Cloud applications'],
+  },
+  jp: {
+    period: '現在',
+    role: 'フルスタック開発エンジニア',
+    company: '東京のソフトウェア企業',
+    desc: 'Web・クラウドアプリケーションのフロントエンドとバックエンドを開発しています。勤務先はクラウド通信、情報セキュリティ、WebRTCを含むリアルタイム通信システムを手がけています。',
+    tags: ['Webアプリケーション', 'クラウドアプリケーション'],
+  },
+};
 
 export const translations = {
   en: {
@@ -29,6 +48,7 @@ export const translations = {
       home: 'Home',
       about: 'Profile',
       projects: 'Systems',
+      products: 'Products',
       skills: 'Stack',
       contact: 'Contact'
     },
@@ -101,6 +121,18 @@ export const translations = {
       },
       items: [
         {
+          id: 'web-cloud-applications',
+          category: 'japan',
+          title: 'Web & Cloud Application Development',
+          domain: currentRole.en.company,
+          period: currentRole.en.period,
+          role: currentRole.en.role,
+          desc: currentRole.en.desc,
+          impact: 'Full Stack Developer · Frontend and backend development.',
+          stack: currentRole.en.tags,
+          icon: 'globe',
+        },
+        {
           id: 'user-id-platform',
           category: 'japan',
           title: 'User ID & Authentication Platform Implementation',
@@ -128,7 +160,7 @@ export const translations = {
           category: 'japan',
           title: 'Min-Colla — Internal Collaboration System',
           domain: 'Enterprise SaaS · Japan',
-          period: '2025 – Present',
+          period: minCollaPeriod,
           role: 'Lead Frontend / Full Stack',
           desc: 'Internal communication and cross-team workflow platform supporting daily enterprise collaboration in Japan.',
           impact: 'Led Vue.js frontend architecture, Dockerized team environments, and code quality standards.',
@@ -277,6 +309,7 @@ export const translations = {
         infra: 'Environment & Tooling'
       },
       experience: [
+        currentRole.en,
         {
           period: '2026/05 – 2026/07',
           role: 'System Engineer (SE) · Requirements & Basic Design',
@@ -285,10 +318,10 @@ export const translations = {
           tags: ['Okta', 'Okta Workflows', 'Active Directory', 'Entra ID', 'CrowdStrike', 'Taegis ManagedXDR', 'Windows 11']
         },
         {
-          period: '2025/07 – Present',
+          period: minCollaPeriod,
           role: 'Full Stack Developer',
-          company: 'Japan · Internal Collaboration System',
-          desc: 'Leading frontend development with Vue.js, Node.js, and PostgreSQL. Standardized Docker-based environments and elevated codebase quality.',
+          company: 'Japan · Min-Colla (Internal Collaboration System)',
+          desc: 'Led frontend development with Vue.js, Node.js, and PostgreSQL. Standardized Docker-based environments and elevated codebase quality.',
           tags: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker']
         },
         {
@@ -349,30 +382,35 @@ export const translations = {
       status: 'Online',
       placeholder: 'Ask about experience, stack, or systems...',
       initial: "Hello! I'm Thant Zin Lin's portfolio assistant. Ask me about his enterprise projects, tech stack, or experience in Japan.",
-      questions: [
-        'Summarize your experience',
-        'What is your core tech stack?',
-        'Tell me about your enterprise systems',
-        'What are your key strengths?',
-        'How can I contact you?'
-      ],
-      systemInstruction:
-        "You are a professional AI assistant for Thant Zin Lin's developer portfolio. Thant Zin Lin is a Full Stack Software Engineer & System Engineer (SE) with 5 years of experience, currently based in Tokyo, Japan. His latest project (2026/05 – 2026/07, 3 months, 10-person team in Japan) was a User ID & Authentication Platform Implementation for manufacturing, migrating legacy LDAP Manager to Okta with SAP SuccessFactors provisioning, Active Directory, Entra ID, SAML/OIDC SSO, CrowdStrike MFA, and Taegis ManagedXDR monitoring—where he owned Requirements Definition and Basic Design. His core stack also includes Vue.js, Node.js, TypeScript/JavaScript, C#, Java (Spring Boot), ASP.NET, PostgreSQL, SQL Server, MySQL, Docker, Windows 11, Okta Workflows, Teams, and Office. Other systems include: Min-Colla (Internal Collaboration System in Japan), Online Examination Platform (Japan), Automotive Production & Xamarin.Android System, Attendance & Payroll Management Suite, Identity Management Batch Rebuild (C#/PowerShell), and Recruitment & Corporate Web Portal. Keep responses concise, factual, and executive-friendly.",
+      questions: {
+        overview: 'Tell me about yourself',
+        current: 'What do you do now?',
+        app: 'What apps have you built?',
+        strengths: 'What are your key strengths?',
+        contact: 'How can I contact you?'
+      },
+      systemInstruction: 'You are Thant Zin Lin’s portfolio assistant. Answer briefly and naturally in English.',
       fallbackResponses: {
+        overview:
+          'Thant Zin Lin is a Tokyo-based full-stack engineer with 5 years of experience, including work on enterprise systems in Japan. He’s currently a Full Stack Developer at a Tokyo software company. He also created Kanji Flashcard. See /products',
+        current:
+          'Thant is a Full Stack Developer at a Tokyo software company. He builds web and cloud applications. The company works in cloud communications, information security and real-time systems including WebRTC.',
+        okta:
+          'After Min-Colla, Thant worked as a systems engineer on a 10-person Okta migration for a manufacturer in Japan (May–July 2026). He handled requirements definition and basic design, including review feedback, verification evidence and Active Directory group push procedures.',
+        app:
+          'Thant built Kanji Flashcard: JLPT N5–N1 in Flutter. It covers 2,211 kanji with Burmese and English meanings, on’yomi and kun’yomi readings, stroke-order animations and finger tracing. Learners can quiz themselves, practice weak kanji, use spaced repetition and track daily streaks. It’s in closed testing ahead of a free Google Play release. See /products',
         projects:
-          'Thant Zin Lin most recently served as SE on a 10-person Okta User ID & Authentication Platform migration in Japan (2026/05–2026/07), alongside Min-Colla, an Online Examination Platform, an Automotive Production & Mobile System, and an Attendance & Payroll Suite.',
+          'Thant now builds web and cloud applications in Tokyo. He previously handled requirements definition and basic design for an Okta migration after leading frontend work on Min-Colla. His other projects cover online exams, manufacturing, payroll, identity automation and recruitment systems.',
         skills:
-          'His stack spans Vue.js, Node.js, TypeScript/JavaScript, C#, Java (Spring Boot), ASP.NET, PostgreSQL, SQL Server, MySQL, Docker, plus IAM & Security tools: Okta, Okta Workflows, Active Directory, Entra ID, CrowdStrike, Taegis ManagedXDR, and PowerShell.',
+          'Thant’s core stack is Vue.js, TypeScript, JavaScript, Node.js with Express, C# with ASP.NET, and Java with Spring Boot. He uses PostgreSQL, SQL Server, MySQL and Docker. His work also includes Xamarin.Android, PowerShell automation and identity systems with Okta, Active Directory and Entra ID.',
+        experience:
+          `Thant has 5+ years of experience in Japan and Myanmar. He led frontend development for Min-Colla (${minCollaPeriod}), then handled requirements definition and basic design for an Okta identity platform. He now builds web and cloud applications as a Full Stack Developer at a Tokyo software company.`,
+        strengths:
+          'Thant takes work from technical design through release, tunes SQL queries and automates operational tasks with PowerShell. He uses Ho-Ren-So to keep teammates informed and raise issues early.',
         contact:
           'You can reach Thant Zin Lin at contact@thantzinlin.com or through the contact form on this page.',
-        experience:
-          'Thant Zin Lin is a Tokyo-based Full Stack Software Engineer with 5 years of experience delivering production systems across Japan and Myanmar, holding a BSc in Computer Science.',
-        strengths:
-          'Key strengths include full-cycle ownership, Japanese corporate Ho-Ren-So communication, SQL query optimization, PowerShell workflow automation, and rapid adaptation across Vue.js, C#, and Java stacks.',
-        about:
-          'Thant Zin Lin is a Tokyo-based software engineer with 5 years of experience building robust enterprise web applications, databases, and internal collaboration platforms.',
         default:
-          "I can share details on Thant Zin Lin's enterprise systems, technical stack, work history in Japan, or contact information. What would you like to know?"
+          'Ask me about Thant’s current role, past projects, skills, Kanji Flashcard or how to contact him.'
       }
     },
     footer: {
@@ -384,6 +422,7 @@ export const translations = {
       home: 'ホーム',
       about: 'プロフィール',
       projects: '開発実績',
+      products: 'プロダクト',
       skills: '経歴・技術',
       contact: 'お問い合わせ'
     },
@@ -456,6 +495,18 @@ export const translations = {
       },
       items: [
         {
+          id: 'web-cloud-applications',
+          category: 'japan',
+          title: 'Web・クラウドアプリケーション開発',
+          domain: currentRole.jp.company,
+          period: currentRole.jp.period,
+          role: currentRole.jp.role,
+          desc: currentRole.jp.desc,
+          impact: 'フルスタック開発エンジニアとしてフロントエンドとバックエンドを担当。',
+          stack: currentRole.jp.tags,
+          icon: 'globe',
+        },
+        {
           id: 'user-id-platform',
           category: 'japan',
           title: 'ユーザーID管理基盤導入プロジェクト',
@@ -483,7 +534,7 @@ export const translations = {
           category: 'japan',
           title: 'みんコラ（社内コラボレーションシステム）',
           domain: '社内業務SaaS · 日本',
-          period: '2025 – 現在',
+          period: minCollaPeriod,
           role: 'フロントエンド主導 / フルスタック',
           desc: '部門間の情報共有や業務連携を支える社内コラボレーションWebプラットフォーム。',
           impact: 'Vue.jsによるUI設計・実装、Docker開発環境の整備、コード品質の標準化をリード。',
@@ -632,6 +683,7 @@ export const translations = {
         infra: '開発環境・ツール'
       },
       experience: [
+        currentRole.jp,
         {
           period: '2026/05 – 2026/07',
           role: 'SE（要件定義・基本設計）',
@@ -640,10 +692,10 @@ export const translations = {
           tags: ['Okta', 'Okta Workflows', 'Active Directory', 'Entra ID', 'CrowdStrike', 'Taegis ManagedXDR', 'Windows 11']
         },
         {
-          period: '2025/07 – 現在',
+          period: minCollaPeriod,
           role: 'フルスタック開発エンジニア',
-          company: '日本 · 社内コラボレーションシステム',
-          desc: 'Vue.js、Node.js、PostgreSQLを用いたフロントエンド開発を主導。Docker環境の構築と品質改善を推進。',
+          company: '日本 · みんコラ（社内コラボレーションシステム）',
+          desc: 'Vue.js、Node.js、PostgreSQLを用いたフロントエンド開発を主導しました。Docker環境の構築と品質改善を推進。',
           tags: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker']
         },
         {
@@ -704,30 +756,35 @@ export const translations = {
       status: 'オンライン',
       placeholder: '経歴や開発実績について質問...',
       initial: 'こんにちは！タン・ジン・リンのアシスタントです。実務での開発実績や技術スタックについてお気軽にお尋ねください。',
-      questions: [
-        '経歴を要約してください',
-        '主な技術スタックは？',
-        '業務システムの実績は？',
-        'あなたの強みは何ですか？',
-        '連絡方法を教えてください'
-      ],
-      systemInstruction:
-        'あなたは東京を拠点とするフルスタックソフトウェアエンジニア兼SE「タン・ジン・リン」のポートフォリオ専属アシスタントです。実務経験は約5年、コンピュータサイエンス学士。最新実績（2026/05～2026/07、3ヶ月、日本・10名体制）は製造業向け「ユーザーID管理基盤導入プロジェクト」で、LDAP ManagerからOkta中心の認証基盤（SAP SuccessFactors連携、Active Directory、Entra ID、SAML/OIDC SSO、CrowdStrike MFA、Taegis ManagedXDRログ監視）への移行においてSEとして要件定義・基本設計を担当しました。開発環境はWindows 11、Okta Workflows、Office、Teamsを使用。その他、Vue.js、Node.js、TypeScript/JavaScript、C#、Java (Spring Boot)、ASP.NET、PostgreSQL、SQL Server、MySQL、Dockerを用いたみんコラ、オンライン試験システム、自動車生産管理システム、勤怠・給与管理システム等の実績があります。簡潔かつプロフェッショナルに回答してください。',
+      questions: {
+        overview: '自己紹介をお願いします',
+        current: '現在の仕事は？',
+        app: 'どんなアプリを作りましたか？',
+        strengths: 'あなたの強みは何ですか？',
+        contact: '連絡方法を教えてください'
+      },
+      systemInstruction: 'あなたはタン・ジン・リンのポートフォリオアシスタントです。自然な日本語で簡潔に回答してください。',
       fallbackResponses: {
+        overview:
+          'タン・ジン・リンは東京を拠点とするフルスタックエンジニアです。日本での業務システム開発を含め、5年の実務経験があります。現在は東京のソフトウェア企業でフルスタック開発を担当しています。漢字学習アプリ「Kanji Flashcard」も開発しました。詳細は /products',
+        current:
+          '現在は東京のソフトウェア企業で、フルスタック開発エンジニアとしてWeb・クラウドアプリケーションを開発しています。勤務先はクラウド通信、情報セキュリティ、WebRTCを含むリアルタイム通信システムを手がけています。',
+        okta:
+          'みんコラの後、2026年5月〜7月に日本の製造業向けOkta認証基盤移行プロジェクト（10名体制）にSEとして参加しました。要件定義と基本設計を担当し、顧客レビューへの対応、検証エビデンスの取得、ADグループプッシュ手順書の作成を行いました。',
+        app:
+          'Flutter製の「Kanji Flashcard: JLPT N5–N1」では、漢字2,211字の英語・ミャンマー語の意味と音読み・訓読みを学べます。書き順アニメーション、指でのなぞり書き、クイズ、苦手な漢字の練習、間隔反復、連続学習日数の記録に対応。現在はクローズドテスト中で、Google Playで無料公開予定です。詳細は /products',
         projects:
-          '最新では2026/05～2026/07に製造業向け「ユーザーID管理基盤導入プロジェクト」（Okta / AD / Entra ID / CrowdStrike / Taegis ManagedXDR）でSEとして要件定義・基本設計を担当しました。その他、みんコラ、オンライン試験システム、生産管理システム、勤怠・給与管理システム等の実績があります。',
+          '現在は東京でWeb・クラウドアプリケーションを開発しています。直前はOkta認証基盤移行の要件定義・基本設計を担当し、その前は「みんコラ」のフロントエンド開発を主導しました。オンライン試験、生産管理、勤怠・給与管理、ID管理バッチ、採用管理の開発経験もあります。',
         skills:
-          '技術スタックはVue.js、Node.js、C#、Java、PostgreSQL、SQL Server、MySQL、Dockerに加え、Okta、Okta Workflows、Active Directory、Entra ID、CrowdStrike、Taegis ManagedXDR、Windows 11、Office、Teams等に対応しています。',
+          '主な技術はVue.js、TypeScript、JavaScript、Node.js・Express、C#・ASP.NET、Java・Spring Bootです。PostgreSQL、SQL Server、MySQL、Dockerも使用しています。Xamarin.Androidでの開発、PowerShellによる自動化、Okta・Active Directory・Entra IDを使った認証基盤の設計も経験しています。',
+        experience:
+          `日本とミャンマーで5年以上の実務経験があります。「みんコラ」（${minCollaPeriod}）のフロントエンド開発を主導した後、Okta認証基盤の要件定義・基本設計を担当しました。現在は東京のソフトウェア企業でフルスタック開発エンジニアとしてWeb・クラウドアプリケーションを開発しています。`,
         contact:
           'contact@thantzinlin.com またはページ下部のお問い合わせフォームよりご連絡いただけます。',
-        experience:
-          '東京を拠点に活動する実務経験5年のフルスタックソフトウェアエンジニアです。日本とミャンマーで業務Web・モバイルシステムの設計開発を担当してきました。',
         strengths:
           '強みは、設計からリリースまでの完遂力、日本企業での報連相コミュニケーション、SQLクエリ最適化、PowerShellによる業務自動化です。',
-        about:
-          '東京在住のソフトウェアエンジニアで、IT業界5年の経験を持ちます。企業向けの堅牢なWebアプリケーションやデータベース基盤の構築を専門としています。',
         default:
-          'タン・ジン・リンの業務システム開発実績、技術スタック、日本での職務経歴などについてご案内できます。ご質問をどうぞ！'
+          '現在の仕事、開発実績、技術スタック、Kanji Flashcard、連絡方法についてご案内できます。'
       }
     },
     footer: {

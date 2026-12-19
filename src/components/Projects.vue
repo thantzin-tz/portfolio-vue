@@ -218,7 +218,7 @@ onUnmounted(() => {
             </p>
 
             <!-- 3-Tier Architecture -->
-            <div class="mb-5">
+            <div v-if="activeProject.architecture" class="mb-5">
               <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-2.5">
                 {{ t('projects.archTitle') }}
               </div>
@@ -256,7 +256,7 @@ onUnmounted(() => {
             </div>
 
             <!-- Contributions -->
-            <div class="mb-5">
+            <div v-if="activeProject.highlights?.length" class="mb-5">
               <div class="text-[11px] font-mono uppercase tracking-wider text-muted mb-2.5">
                 {{ t('projects.highlightsTitle') }}
               </div>
@@ -273,7 +273,7 @@ onUnmounted(() => {
             </div>
 
             <!-- Challenge Solved -->
-            <div class="rounded-2xl bg-slate-900/[0.04] dark:bg-white/[0.04] border border-slate-900/[0.07] dark:border-white/[0.08] p-4 mb-5">
+            <div v-if="activeProject.challenge" class="rounded-2xl bg-slate-900/[0.04] dark:bg-white/[0.04] border border-slate-900/[0.07] dark:border-white/[0.08] p-4 mb-5">
               <div class="text-[10px] font-mono uppercase tracking-wider text-muted font-semibold mb-1">
                 {{ t('projects.challengeTitle') }}
               </div>

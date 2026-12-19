@@ -3,14 +3,17 @@ import { onMounted, onUnmounted, ref } from 'vue';
 
 const count = ref('');
 const controller = new AbortController();
+const countedKey = 'tzl_visitor_counted';
 
-async function loadCount() {
+async function fetchCount() {
   // Keep local development and previews out of the public total.
   const production = ['thantzinlin.com', 'www.thantzinlin.com'].includes(location.hostname);
   const key = production ? 'thantzinlin_com_portfolio_visits' : 'thantzinlin_com_portfolio_preview';
   const timeout = window.setTimeout(() => controller.abort(), 4000);
   try {
-    const response = await fetch(`https://countapi.mileshilliard.com/api/v1/hit/${key}`, {
+    const counted = localStorage.getItem(countedKey) === '1';
+    const endpoint = counted ? 'get' : 'hit';
+    const response = await fetch(`https://countapi.mileshilliard.com/api/v1/${endpoint}/${key}`, {
       cache: 'no-store',
       referrerPolicy: 'no-referrer',
       signal: controller.signal,
@@ -18,12 +21,23 @@ async function loadCount() {
     if (!response.ok) return;
     const { value } = await response.json();
     if (/^\d+$/.test(String(value)) && Number.isSafeInteger(Number(value))) {
+      if (!counted) localStorage.setItem(countedKey, '1');
       count.value = String(value);
     }
   } catch {
     // Leave the header alone if the optional counter is blocked or offline.
   } finally {
     window.clearTimeout(timeout);
+  }
+}
+
+async function loadCount() {
+  // Serialize simultaneous first visits in different tabs of the same browser.
+  if (!navigator.locks) return fetchCount();
+  try {
+    await navigator.locks.request(countedKey, { signal: controller.signal }, fetchCount);
+  } catch {
+    // The component may have unmounted while waiting for another tab.
   }
 }
 

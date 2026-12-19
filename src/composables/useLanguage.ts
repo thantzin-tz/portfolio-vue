@@ -374,14 +374,15 @@ export const translations = {
       toggleLang: 'Switch Language (EN / JP)',
       copyEmail: 'Copy Email Address',
       downloadCv: 'Download CV (PDF)',
-      openAi: 'Ask AI Portfolio Assistant',
+      openAi: 'Open Portfolio Assistant',
       shortcutHint: 'ESC to close · ↑↓ to select · ↵ to run'
     },
     chat: {
-      title: 'Chat with TZL',
+      title: 'Portfolio Assistant',
+      close: 'Close Portfolio Assistant',
       status: 'Online',
       placeholder: 'Ask about experience, stack, or systems...',
-      initial: "Hello! I'm Thant Zin Lin's portfolio assistant. Ask me about his enterprise projects, tech stack, or experience in Japan.",
+      initial: "Hello! I'm Thant Zin Lin's portfolio assistant. Ask me about his experience, enterprise systems, or the apps he has built.",
       questions: {
         overview: 'Tell me about yourself',
         current: 'What do you do now?',
@@ -748,14 +749,15 @@ export const translations = {
       toggleLang: '言語切替 (EN / JP)',
       copyEmail: 'メールアドレスをコピー',
       downloadCv: '職務経歴書 (PDF) ダウンロード',
-      openAi: 'AIアシスタントを開く',
+      openAi: 'ポートフォリオアシスタントを開く',
       shortcutHint: 'ESC 閉じる · ↑↓ 選択 · ↵ 実行'
     },
     chat: {
-      title: 'TZL アシスタント',
+      title: 'ポートフォリオアシスタント',
+      close: 'ポートフォリオアシスタントを閉じる',
       status: 'オンライン',
       placeholder: '経歴や開発実績について質問...',
-      initial: 'こんにちは！タン・ジン・リンのアシスタントです。実務での開発実績や技術スタックについてお気軽にお尋ねください。',
+      initial: 'こんにちは！タン・ジン・リンのポートフォリオアシスタントです。彼の経歴や、これまでに手がけた業務システム、開発したアプリについてお気軽にお尋ねください。',
       questions: {
         overview: '自己紹介をお願いします',
         current: '現在の仕事は？',

@@ -5,7 +5,8 @@
       <button
         @click="handleToggle"
         class="w-12 h-12 rounded-2xl liquid-pill flex items-center justify-center text-primary shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer relative"
-        aria-label="Toggle AI Assistant"
+        :aria-label="isOpen ? t('chat.close') : t('palette.openAi')"
+        :title="t('chat.title')"
       >
         <MessageSquare v-if="!isOpen" :size="20" />
         <X v-else :size="20" />
@@ -45,7 +46,7 @@
             <button
               @click="handleToggle"
               class="p-1.5 rounded-lg text-muted hover:text-primary transition-colors cursor-pointer"
-              aria-label="Close chat"
+              :aria-label="t('chat.close')"
             >
               <X :size="16" />
             </button>
@@ -54,7 +55,7 @@
           <!-- Messages -->
           <div
             ref="scrollContainer"
-            class="min-h-0 flex-1 overflow-y-auto p-4 space-y-3 scroll-smooth"
+            class="min-h-0 flex-1 overflow-y-auto p-4 space-y-3 motion-safe:scroll-smooth"
           >
             <div
               v-for="msg in messages"
@@ -63,31 +64,32 @@
               :class="[msg.sender === 'user' ? 'items-end' : 'items-start']"
             >
               <div
+                :role="msg.id === typingId ? 'button' : undefined"
+                :tabindex="msg.id === typingId ? 0 : undefined"
+                @click="skipReply(msg.id)"
+                @keydown.enter="skipReply(msg.id)"
+                @keydown.space="skipReply(msg.id)"
                 class="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-[13px] leading-relaxed"
                 :class="[
+                  msg.id === typingId && 'cursor-pointer',
                   msg.sender === 'user'
                     ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 rounded-tr-none'
                     : 'bg-white/75 dark:bg-white/[0.07] border border-slate-900/[0.06] dark:border-white/[0.08] text-primary rounded-tl-none'
                 ]"
               >
-                <template v-if="msg.sender === 'ai' && msg.text.endsWith('/products')">
+                <div v-if="!msg.text" class="flex gap-1 py-1">
+                  <span v-for="dot in 3" :key="dot"
+                    class="typing-dot size-1.5 rounded-full bg-slate-500 dark:bg-slate-300"
+                    :style="{ animationDelay: (dot - 1) * 120 + 'ms' }"></span>
+                </div>
+                <template v-else-if="msg.sender === 'ai' && msg.text.endsWith('/products')">
                   {{ msg.text.slice(0, -'/products'.length) }} <a href="/products" class="underline">/products</a>
                 </template>
                 <template v-else>{{ msg.text }}</template>
               </div>
-              <span class="text-[10px] font-mono text-muted mt-1 px-1">
+              <span v-if="msg.text" class="text-[10px] font-mono text-muted mt-1 px-1">
                 {{ msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }}
               </span>
-            </div>
-
-            <div v-if="isTyping" class="flex items-start">
-              <div class="bg-white/75 dark:bg-white/[0.07] border border-slate-900/[0.06] dark:border-white/[0.08] px-3.5 py-2.5 rounded-2xl rounded-tl-none">
-                <div class="flex gap-1">
-                  <div class="w-1.5 h-1.5 bg-slate-500 dark:bg-slate-300 rounded-full animate-bounce" style="animation-delay: 0s"></div>
-                  <div class="w-1.5 h-1.5 bg-slate-500 dark:bg-slate-300 rounded-full animate-bounce" style="animation-delay: 0.15s"></div>
-                  <div class="w-1.5 h-1.5 bg-slate-500 dark:bg-slate-300 rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -137,7 +139,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, nextTick, inject, computed, watch } from 'vue';
+import { useMediaQuery } from '@vueuse/core';
+import { reactive, ref, onMounted, onUnmounted, nextTick, inject, computed, watch } from 'vue';
 import { MessageSquare, X, Send, Bot } from 'lucide-vue-next';
 import { GoogleGenAI } from '@google/genai';
 import { translations } from '../composables/useLanguage';
@@ -156,7 +159,11 @@ interface Message {
 const { isOpen, toggleChat } = useChat();
 const input = ref('');
 const messages = ref<Message[]>([]);
-const isTyping = ref(false);
+const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+const typingId = ref<number | null>(null);
+let nextId = 2;
+let typingTimer: number | undefined;
+let finishTyping: (() => void) | undefined;
 const scrollContainer = ref<HTMLElement | null>(null);
 
 // Touch and trackpad scrolling are native. Only mouse drags need handling.
@@ -260,30 +267,74 @@ const getAIResponse = async (userText: string): Promise<string> => {
   }
 };
 
+function replyWords(answer: string) {
+  // Preserve spaces, punctuation and links. Japanese words often have no spaces.
+  const chunks = answer.match(/\s*\S+|\s+$/gu) ?? [];
+  if (!/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(answer)) return chunks;
+
+  const segmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('ja', { granularity: 'word' })
+    : null;
+  return chunks.flatMap(chunk => {
+    if (chunk.trim() === '/products') return [chunk];
+    return segmenter
+      ? Array.from(segmenter.segment(chunk), part => part.segment)
+      : Array.from(chunk);
+  });
+}
+
+function skipReply(id: number) {
+  if (id === typingId.value) finishTyping?.();
+}
+
+watch(reducedMotion, reduced => {
+  if (reduced) finishTyping?.();
+});
+
 const sendMessage = async (text: string, quickReply?: string) => {
   if (!text.trim()) return;
-
-  messages.value.push({
-    id: Date.now(),
-    text,
-    sender: 'user',
-    timestamp: new Date(),
-  });
-
+  finishTyping?.();
+  const started = performance.now();
+  const reply = reactive<Message>({ id: nextId + 1, text: '', sender: 'ai', timestamp: new Date() });
+  messages.value.push({ id: nextId, text, sender: 'user', timestamp: new Date() }, reply);
+  nextId += 2;
   if (!quickReply) input.value = '';
   scrollToBottom();
 
-  isTyping.value = true;
-  const aiResponse = quickReply ?? await getAIResponse(text);
-  isTyping.value = false;
+  // Reserve the reply's position even if another request finishes first.
+  let answer = '';
+  if (!reducedMotion.value) {
+    typingId.value = reply.id;
+    finishTyping = () => {
+      window.clearTimeout(typingTimer);
+      typingId.value = null;
+      finishTyping = undefined;
+      reply.text = answer;
+      scrollToBottom();
+    };
+  }
 
-  messages.value.push({
-    id: Date.now() + 1,
-    text: aiResponse,
-    sender: 'ai',
-    timestamp: new Date(),
-  });
-  scrollToBottom();
+  answer = quickReply ?? await getAIResponse(text);
+  if (typingId.value !== reply.id) {
+    reply.text = answer;
+    scrollToBottom();
+    return;
+  }
+
+  const words = replyWords(answer);
+  let index = 0;
+  const reveal = () => {
+    const word = words[index++];
+    if (index >= words.length) {
+      finishTyping?.();
+      return;
+    }
+    reply.text += word;
+    scrollToBottom();
+    const delay = /[.!?。！？]$/.test(word) ? 165 : /[,、]$/.test(word) ? 115 : 70;
+    typingTimer = window.setTimeout(reveal, delay);
+  };
+  typingTimer = window.setTimeout(reveal, Math.max(0, 600 - (performance.now() - started)));
 };
 
 const handleToggle = () => {
@@ -317,6 +368,8 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  window.clearTimeout(typingTimer);
+  typingId.value = null;
   window.removeEventListener('keydown', handleKeydown);
 });
 </script>
@@ -324,4 +377,11 @@ onUnmounted(() => {
 <style scoped>
 .suggestions { scrollbar-width: none; }
 .suggestions::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .typing-dot { animation: pulse-dot 850ms ease-in-out infinite; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.35; }
+  45% { opacity: 1; }
+}
 </style>

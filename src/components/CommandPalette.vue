@@ -37,6 +37,7 @@ interface PaletteCommand {
   group: 'navigate' | 'systems' | 'actions';
   label: string;
   subtitle?: string;
+  keywords?: string[];
   icon: any;
   run: () => void;
 }
@@ -50,6 +51,7 @@ const commands = computed<PaletteCommand[]>(() => {
     { id: 'nav-projects', group: 'navigate', label: t('nav.projects'), subtitle: '#projects', icon: Compass, run: () => scrollToSection('#projects') },
     { id: 'nav-skills', group: 'navigate', label: t('nav.skills'), subtitle: '#skills', icon: Compass, run: () => scrollToSection('#skills') },
     { id: 'nav-contact', group: 'navigate', label: t('nav.contact'), subtitle: '#contact', icon: Compass, run: () => scrollToSection('#contact') },
+    { id: 'nav-products', group: 'navigate', label: t('nav.products'), subtitle: '/products', keywords: ['apps', 'kanji'], icon: Compass, run: () => window.location.assign('/products') },
   ];
 
   const systemCmds: PaletteCommand[] = projectItems.map((item) => ({
@@ -120,7 +122,8 @@ const filteredCommands = computed(() => {
   return commands.value.filter(
     (c) =>
       c.label.toLowerCase().includes(q) ||
-      (c.subtitle && c.subtitle.toLowerCase().includes(q))
+      (c.subtitle && c.subtitle.toLowerCase().includes(q)) ||
+      c.keywords?.some((keyword) => keyword.toLowerCase().includes(q))
   );
 });
 

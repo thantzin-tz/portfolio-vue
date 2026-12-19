@@ -122,13 +122,18 @@
     opacity: 1;
   }
 
+  .liquid-nav,
+  .liquid-modal {
+    box-shadow: var(--panel-shadow);
+  }
+
   .liquid-nav {
     position: relative;
     background-color: rgba(255, 255, 255, 0.16);
     -webkit-backdrop-filter: blur(14px) saturate(175%);
     backdrop-filter: blur(14px) saturate(175%);
     border: 1px solid rgba(15, 23, 42, 0.08);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    --panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75),
                 inset 0 -1px 0 rgba(15, 23, 42, 0.04),
                 0 6px 24px -8px rgba(15, 23, 42, 0.08);
     transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -137,7 +142,7 @@
   .dark .liquid-nav {
     background-color: rgba(14, 16, 21, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    --panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18),
                 inset 0 -1px 0 rgba(0, 0, 0, 0.25),
                 0 10px 30px -10px rgba(0, 0, 0, 0.55);
   }
@@ -170,8 +175,26 @@
       overflow: hidden;
     }
 
-    .mobile-backdrop {
-      @apply bg-slate-950/30 dark:bg-black/50 backdrop-blur-sm;
+    /* Keep the blur on a separate layer so the palette can sample the page. */
+    .mobile-backdrop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+    }
+
+    /* An outer shadow dims only the area outside the translucent glass. */
+    .mobile-backdrop ~ .liquid-nav,
+    .mobile-backdrop + .liquid-modal,
+    .mobile-backdrop > .liquid-modal {
+      --dim-color: rgb(2 6 24 / 9%);
+      @variant dark {
+        --dim-color: rgb(0 0 0 / 15%);
+      }
+      box-shadow: var(--panel-shadow), 0 0 0 150vmax var(--dim-color);
     }
 
     .mobile-focus-enter-from,
@@ -192,13 +215,13 @@
     -webkit-backdrop-filter: blur(32px) saturate(165%);
     backdrop-filter: blur(32px) saturate(165%);
     border: 1px solid rgba(15, 23, 42, 0.1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 28px 70px -16px rgba(15, 23, 42, 0.24);
+    --panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 28px 70px -16px rgba(15, 23, 42, 0.24);
   }
 
   .dark .liquid-modal {
     background-color: rgba(17, 19, 24, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 80px -16px rgba(0, 0, 0, 0.8);
+    --panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 80px -16px rgba(0, 0, 0, 0.8);
   }
 
   .architectural-grid {

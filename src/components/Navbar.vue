@@ -60,9 +60,8 @@ const closeMobileMenu = () => {
 </script>
 
 <template>
-  <!-- Reserve the counter’s 52px square and 8px gap even while it is hidden. -->
-  <header class="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none max-w-[75rem] mx-auto grid grid-cols-[minmax(0,1fr)_3.75rem]">
-    <nav class="@container pointer-events-auto liquid-nav rounded-2xl px-3.5 sm:px-4 h-13 flex items-center justify-between">
+  <header class="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none max-w-[75rem] mx-auto flex items-center">
+    <nav class="flex-1 min-w-0 @container pointer-events-auto liquid-nav rounded-2xl px-3.5 sm:px-4 h-13 flex items-center justify-between">
       <!-- Brand -->
       <a href="/#home" class="group flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center font-display font-bold text-xs tracking-wider transition-transform duration-200 group-hover:scale-105">

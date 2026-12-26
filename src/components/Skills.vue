@@ -82,10 +82,10 @@ const isExperienceHighlighted = (tags: string[]) => {
 
 <template>
   <section class="py-12 md:py-16">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="page-container">
       <div class="grid max-md:grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <!-- Interactive Technical Stack -->
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-5 min-w-0">
           <span class="section-kicker mb-2">03 // {{ t('skills.badge') }}</span>
           <h2 class="text-2xl sm:text-3xl font-display font-bold tracking-tight mb-1.5 text-primary">
             {{ t('skills.title') }}
@@ -131,7 +131,7 @@ const isExperienceHighlighted = (tags: string[]) => {
         </div>
 
         <!-- Career Timeline -->
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-7 min-w-0">
           <span class="section-kicker mb-2">04 // {{ t('skills.journeyBadge') }}</span>
           <h2 class="text-2xl sm:text-3xl font-display font-bold tracking-tight mb-6 text-primary">
             {{ t('skills.journeyTitle') }}

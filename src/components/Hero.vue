@@ -62,10 +62,10 @@ onUnmounted(() => {
 
 <template>
   <section class="relative pt-20 pb-5 md:pt-28 md:pb-16 overflow-hidden">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 relative z-10">
+    <div class="page-container relative z-10">
       <div class="liquid-glass liquid-spotlight rounded-3xl p-4 md:p-9 lg:p-11">
         <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-3 md:gap-8 lg:gap-12">
-          <div class="flex-1 text-center md:text-left max-w-full md:max-w-2xl">
+          <div class="flex-1 min-w-0 text-center md:text-left max-w-full md:max-w-2xl">
             <div class="hero-stagger inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill mb-3 md:mb-5">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
               <span class="text-xs font-medium text-secondary">{{ t('hero.badge') }}</span>

@@ -36,7 +36,7 @@ const handleSubmit = () => {
 
 <template>
   <section class="py-12 md:py-16 relative">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="page-container">
       <div class="max-w-xl mb-7">
         <span class="section-kicker mb-2">05 // {{ t('contact.badge') }}</span>
         <h2 class="text-2xl sm:text-3xl font-display font-bold tracking-tight mb-2 text-primary">
@@ -49,7 +49,7 @@ const handleSubmit = () => {
 
       <div class="grid lg:grid-cols-12 gap-5 items-start">
         <!-- Contact Cards -->
-        <div class="lg:col-span-4 space-y-3">
+        <div class="lg:col-span-4 min-w-0 space-y-3">
           <div class="liquid-glass liquid-card-hover liquid-spotlight p-4 rounded-2xl flex items-center justify-between gap-3">
             <a href="mailto:contact@thantzinlin.com" class="flex items-center gap-3.5 min-w-0">
               <div class="w-10 h-10 rounded-xl bg-slate-900/[0.06] dark:bg-white/[0.08] text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
@@ -81,7 +81,7 @@ const handleSubmit = () => {
         </div>
 
         <!-- Liquid Glass Contact Form -->
-        <div class="lg:col-span-8">
+        <div class="lg:col-span-8 min-w-0">
           <form @submit.prevent="handleSubmit" class="liquid-glass p-6 sm:p-7 rounded-2xl space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div class="space-y-1.5">

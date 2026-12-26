@@ -60,10 +60,11 @@ const closeMobileMenu = () => {
 </script>
 
 <template>
-  <header class="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none max-w-[75rem] mx-auto flex items-center">
-    <nav class="flex-1 min-w-0 @container pointer-events-auto liquid-nav rounded-2xl px-3.5 sm:px-4 h-13 flex items-center justify-between">
+  <header class="fixed top-3 inset-x-0 z-50 w-full max-w-full pointer-events-none">
+    <div class="page-container grid grid-cols-[minmax(0,1fr)_auto] items-center">
+      <nav class="@container min-w-0 w-full pointer-events-auto liquid-nav rounded-2xl px-3.5 sm:px-4 h-13 box-border flex items-center justify-between gap-2">
       <!-- Brand -->
-      <a href="/#home" class="group flex items-center gap-2.5">
+      <a href="/#home" class="group flex items-center gap-2.5 shrink-0 min-w-0">
         <div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 flex items-center justify-center font-display font-bold text-xs tracking-wider transition-transform duration-200 group-hover:scale-105">
           TZL
         </div>
@@ -142,7 +143,7 @@ const closeMobileMenu = () => {
       </div>
 
       <!-- Mobile Controls -->
-      <div class="flex items-center gap-1 md:hidden @max-[14rem]:gap-0 @max-[14rem]:[&>button]:px-1.5">
+      <div class="flex items-center gap-1 shrink-0 md:hidden @max-[14rem]:gap-0 @max-[14rem]:[&>button]:px-1.5">
         <button
           :class="{ invisible: productsPage }"
           :disabled="productsPage"
@@ -175,8 +176,9 @@ const closeMobileMenu = () => {
           <X v-else :size="19" />
         </button>
       </div>
-    </nav>
-    <VisitorCounter />
+      </nav>
+      <VisitorCounter />
+    </div>
   </header>
 
   <Teleport to="body">
@@ -198,7 +200,7 @@ const closeMobileMenu = () => {
     >
       <div
         v-if="isMobileMenuOpen"
-        class="fixed top-18 inset-x-4 sm:inset-x-6 z-[2147483645] max-h-[calc(100dvh-5rem)] overflow-y-auto liquid-modal rounded-2xl md:hidden"
+        class="fixed top-18 inset-x-5 sm:inset-x-6 z-[2147483645] max-h-[calc(100dvh-5rem)] overflow-y-auto liquid-modal rounded-2xl md:hidden"
       >
         <div class="flex flex-col p-3 gap-0.5">
           <a

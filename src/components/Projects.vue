@@ -69,7 +69,7 @@ onUnmounted(() => {
 
 <template>
   <section class="py-12 md:py-16">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="page-container">
       <!-- Header + Segmented Liquid Glass Filter -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-7 gap-5">
         <div class="max-w-xl">

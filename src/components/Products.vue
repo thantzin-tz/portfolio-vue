@@ -55,7 +55,7 @@ onUnmounted(() => window.clearTimeout(dismissTimer));
   <div class="min-h-screen flex flex-col">
     <div class="fixed inset-0 architectural-grid pointer-events-none"></div>
     <Navbar products-page />
-    <main class="relative w-full max-w-[75rem] mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-8 flex-1">
+    <main class="relative page-container pt-28 sm:pt-36 pb-8 flex-1">
       <h1 class="font-extrabold text-4xl sm:text-5xl tracking-tight">{{ t('nav.products') }}</h1>
       <p class="text-secondary mt-3 sm:text-lg">
         {{ lang === 'en' ? 'Apps I design, build, and ship.' : '私が設計・開発・公開したアプリです。' }}

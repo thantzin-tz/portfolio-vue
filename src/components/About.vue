@@ -41,10 +41,10 @@ const features = computed(() => {
 
 <template>
   <section class="py-12 md:py-16 relative">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+    <div class="page-container">
       <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Left Column: Summary & Key Facts -->
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-5 min-w-0">
           <span class="section-kicker mb-2">01 // {{ t('about.badge') }}</span>
           <h2 class="text-2xl sm:text-3xl font-display font-bold tracking-tight mb-3.5 text-primary leading-snug">
             {{ t('about.title') }}
@@ -57,7 +57,7 @@ const features = computed(() => {
             <div
               v-for="stat in stats"
               :key="stat.label"
-              class="liquid-glass liquid-spotlight rounded-2xl p-3.5"
+              class="liquid-glass liquid-spotlight rounded-2xl p-2.5 sm:p-3.5 min-w-0"
             >
               <div class="text-sm sm:text-base font-display font-bold text-primary leading-tight mb-1">
                 {{ stat.value }}
@@ -70,7 +70,7 @@ const features = computed(() => {
         </div>
 
         <!-- Right Column: Core Pillars -->
-        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-3.5">
+        <div class="lg:col-span-7 min-w-0 grid sm:grid-cols-2 gap-3.5">
           <div
             v-for="feature in features"
             :key="feature.title"

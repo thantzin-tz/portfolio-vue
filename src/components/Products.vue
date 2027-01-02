@@ -36,7 +36,7 @@ const products = [
       { file: 'stroke-order', en: 'Stroke order', jp: '書き順', symbol: '永' },
       { file: 'progress', en: 'Progress', jp: '学習の進捗', symbol: '' },
     ],
-    playUrl: '[PLAY STORE LINK]',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.thantzinlin.kanji_flashcard',
     privacyUrl: '/privacy',
   },
 ];
@@ -78,6 +78,7 @@ onUnmounted(() => window.clearTimeout(dismissTimer));
           </ul>
           <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-3">
             <a :href="product.playUrl.startsWith('https://') ? product.playUrl : undefined"
+              target="_blank" rel="noopener noreferrer"
               :aria-disabled="!product.playUrl.startsWith('https://')"
               class="inline-flex items-center justify-center min-h-12 gap-3 px-5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-semibold text-sm aria-disabled:cursor-default">
               <Play :size="18" fill="currentColor" aria-hidden="true" />
